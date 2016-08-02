@@ -1,3 +1,11 @@
 A short introduction to Stochastic Dynamic Programming in Java. 
 
-(work in progress...)
+## Java 8 features: lambda calculus, streams and MapReduce 
+
+## Stochastic Dynamic Programming
+
+## Applications
+
+### Inventory control
+
+### Gambler's ruin

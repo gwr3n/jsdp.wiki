@@ -7,11 +7,3 @@ We provide an example-driven short introduction to Stochastic Dynamic Programmin
 ### Inventory control
 
 ### Gambler's ruin
-
-   public GamblersRuin(double targetWealth,
-                       int betHorizon,
-                       double[][] pmf) {
-      this.targetWealth = targetWealth;
-      this.betHorizon = betHorizon;
-      this.pmf = pmf;
-   }

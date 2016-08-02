@@ -1,6 +1,6 @@
 We provide an example-driven short introduction to Stochastic Dynamic Programming in Java. 
 
-## Key Java 8 features: lambda calculus, streams and MapReduce 
+## Key Java 8 features: lambda calculus, streams, and MapReduce 
 
 (work in progress...)
 

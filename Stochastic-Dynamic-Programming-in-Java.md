@@ -6,7 +6,7 @@ We provide an example-driven short introduction to Stochastic Dynamic Programmin
 
 ## Applications
 
-We discuss two examples of how Stochastic Dynamic Programming can be implemented in Java.
+We discuss two examples of how Stochastic Dynamic Programming can be implemented in Java, the relevant code can be found in package `jsdp.app.standalone'; please note that these examples do not rely on the `jsdp` library.
 
 ### Inventory control
 

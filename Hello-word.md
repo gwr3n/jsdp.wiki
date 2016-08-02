@@ -1,4 +1,4 @@
-There are a number of sample applications that come with the library and that can be immediately executed. These applications are stored in package `jsdp.app`. 
+There are a number of sample applications that come with the library and that can be immediately executed; these applications are stored in package `jsdp.app`. 
 
 Our portfolio include
 * an application in the area of stochastic optimal control (Constrained Linear Quadratic Gaussian Problem) - package `jsdp.app.clqg`

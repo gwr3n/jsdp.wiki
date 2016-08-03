@@ -2,6 +2,10 @@ We provide an example-driven short introduction to Stochastic Dynamic Programmin
 
 ## Key Java 8 features: lambda calculus, streams, and MapReduce 
 
+A tutorial on Java lambda calculus can be accessed [https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html](here).
+
+Tutorials on Java collections, streams, and MapReduce operations can be accessed here [https://docs.oracle.com/javase/tutorial/collections/streams/index.html](here).
+
 (work in progress...)
 
 ## Applications

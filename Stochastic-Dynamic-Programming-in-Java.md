@@ -4,7 +4,7 @@ We provide an example-driven short introduction to Stochastic Dynamic Programmin
 
 A tutorial on Java lambda calculus can be accessed [here](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html).
 
-Tutorials on Java collections, streams, and MapReduce operations can be accessed here [here](https://docs.oracle.com/javase/tutorial/collections/streams/index.html).
+Tutorials on Java collections, streams, and MapReduce operations can be accessed [here](https://docs.oracle.com/javase/tutorial/collections/streams/index.html).
 
 (work in progress...)
 

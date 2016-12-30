@@ -16,7 +16,7 @@ Determine a betting strategy that will maximize the gambler's probability of att
 
 ##General structure of a Stochastic Dynamic Program
 To model problems such as the one just presented via Stochastic Dynamic Program one has to specify 
-* A planning horizon comprising _T_ periods
+* A **planning horizon** comprising _T_ periods
 * The finite set _S_[t] of possible **states** in which the system may be found in period _t_ belonging to _T_
 * The finite set _A_[_s_] of possible **actions** that may be taken in state _s_ belonging to _S_[_t_]
 * The **immediate cost** (resp. profit) incurred if action _a_ belonging to _A_[_s_] is taken in state _s_
@@ -26,3 +26,21 @@ To model problems such as the one just presented via Stochastic Dynamic Program 
 Let the initial state of the system at the beginning of period 1 be _i_, the goal in Stochastic Dynamic Programming is to determine _f_[_i_].
 
 ## Gambler's ruin as a Stochastic Dynamic Program
+Let _f_[_t,s_] be the probability that, by the end of game 4, the gambler has at least $6, given that she has $_s_ at the beginning of game _t_. We define _b_[_t,s_] a bet that attains _f_[_t,s_].
+
+At the beginning of game 4 
+* if _s_<3 it is impossible to attain the goal, i.e. _f_[4,_s_]=0 for _s_<3
+* if _s_>5 the goal is attained, i.e _f_[4,_s_]=1 for _s_>5
+* if 3<_s_<6 the gambler should bet enough to attain the goal, i.e. _f_[4,_s_]=0.4 for 3<_s_<6
+
+for _t_<4 the functional equation is
+
+_f_[_t,s_]=max 0.4_f_[_t_+1,_s+b_]+0.6_f_[_t_+1,_s-b_]
+
+where _b_ ranges in 0,...,_s_. 
+
+As we will see, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.
+ 
+
+
+

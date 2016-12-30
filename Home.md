@@ -1,4 +1,4 @@
-`jsdp` provides a general purpose Java library for modelling and solving Stochastic Dynamic Programs. 
+jsdp provides a general purpose Java library for modelling and solving Stochastic Dynamic Programs. 
 
 ##Project objectives
 

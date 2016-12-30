@@ -30,6 +30,6 @@ If the gambler bets $b on a play of the game, then with probability p, she wins 
   
 On any play of the game, the gambler may not bet more money than she has available.
   
-Determine a betting strategy that will maximize the gambler's probability of attaining a wealth of at least ${@code targetWealth} by the end of the betting horizon. 
+Determine a betting strategy that will maximize the gambler's probability of attaining a wealth of at least $`targetWealth` by the end of the betting horizon. 
 
 (work in progress...)

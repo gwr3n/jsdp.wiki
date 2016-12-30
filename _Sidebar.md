@@ -2,8 +2,6 @@
 
 [[Home]]
 
-[[Hello World(s)]]
-
 # Stochastic Dynamic Programming
 
 [[Introduction to Stochastic Dynamic Programming]]
@@ -13,3 +11,5 @@
 # jsdp
 
 [[The jsdp Library]]
+
+[[Sample applications]]

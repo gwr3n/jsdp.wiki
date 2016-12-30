@@ -17,7 +17,7 @@ Determine a betting strategy that will maximize the gambler's probability of att
 ##General structure of a Stochastic Dynamic Program
 To model problems such as the one just presented via Stochastic Dynamic Program one has to specify 
 * A **planning horizon** comprising _T_ periods
-* The finite set _S_[t] of possible **states** in which the system may be found in period _t_ belonging to _T_
+* The finite set _S_[_t_] of possible **states** in which the system may be found in period _t_ belonging to _T_
 * The finite set _A_[_s_] of possible **actions** that may be taken in state _s_ belonging to _S_[_t_]
 * The **immediate cost** (resp. profit) incurred if action _a_ belonging to _A_[_s_] is taken in state _s_
 * The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _s_

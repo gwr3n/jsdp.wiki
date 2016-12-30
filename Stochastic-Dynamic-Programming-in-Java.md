@@ -97,7 +97,7 @@ and we introduce a nested class to model the state of the system
         ...
      }
 
-method `hashCode()` is needed because we will store states in hashtables, which require each state to be uniquely identified by a hashcode for direct indexing; method `getFeasibleActions()` relies on `actionGenerator` a function defined as follows 
+method `hashCode()` is needed because we will store states in hashtables, which require each state to be uniquely identified by a hashcode for direct indexing; method `getFeasibleActions()` relies on `actionGenerator`, a function defined as follows 
 
     public class GamblersRuin {
       ...

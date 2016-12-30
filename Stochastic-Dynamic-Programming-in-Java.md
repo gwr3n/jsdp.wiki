@@ -164,8 +164,95 @@ We have now defined all relevant constructs that are necessary to set up our for
 
 the procedure directly implements the functional equation _f_[_t_,_s_]. It relies on [memoization](https://en.wikipedia.org/wiki/Memoization) to store the value of the functional equation for states that have been already visited. This ensures that states are not processed more than once.
 
+Finally, we define our `main` method.
+
+    public class GamblersRuin {
+      ...
+      public static void main(String [] args){
+        int bettingHorizon = 4;    //Planning horizon length
+        double targetWealth = 6;   //Target wealth
+  
+        /**
+         * Probability mass function: with probability 0.6 we lose the bet amount (multiplier is 0)
+         * with probability 0.4 we double the bet amount (multiplier is 2)
+         */
+        double pmf[][] = {{0,0.6},{2,0.4}}; 
+        ...
+      }
+      ...
+    }
+
+and we introduce relevant lambda expressions that implement functional interfaces `actionGenerator`, `stateTransition`, and `immediateValueFunction`
+
+    public class GamblersRuin {
+      ...
+      public static void main(String [] args){
+        ...
+        GamblersRuin ruin = new GamblersRuin(targetWealth, bettingHorizon, pmf);
+      
+        /**
+         * This function returns the set of actions associated with a given state
+         */
+        ruin.actionGenerator = state ->{
+           return DoubleStream.iterate(0, bet -> bet + 1)
+                              .limit((int) Math.ceil(Math.min(targetWealth/2, state.money + 1)))
+                              .toArray();
+        };
+      
+        /**
+         * State transition function; given a state, an action and a random outcome, the function
+         * returns the future state
+         */
+        ruin.stateTransition = (state, action, randomOutcome) -> 
+           ruin.new State(state.period + 1, state.money - action + action*randomOutcome);
+      
+        /**
+         * Immediate value function for a given state
+         */
+        ruin.immediateValueFunction = (state, action, randomOutcome) -> {
+              if(state.period == ruin.betHorizon)
+                 return state.money - action + action*randomOutcome >= ruin.targetWealth ? 1.0 : 0.0;    
+              else
+                 return 0.0;   
+           };
+        ...      
+      }
+      ...
+    }
+
+Finally, we set up the problem parameters and we call relevant methods to obtain an optimal solution
+
+    public class GamblersRuin {
+      ...
+      public static void main(String [] args){
+         ...
+        /**
+         * Initial problem conditions
+         */
+         int initialPeriod = 1;
+         double initialWealth = 2;
+         State initialState = ruin.new State(initialPeriod, initialWealth);
+      
+        /**
+         * Run forward recursion and determine the probability of achieving the target wealth when
+         * one follows an optimal policy
+         */
+         System.out.println("f_1(2)="+ruin.f(initialState));
+
+        /**
+         * Recover optimal action for period 2 when initial wealth at the beginning of period 2 is $1.
+         */
+         System.out.println("b_2(1)="+ruin.cacheActions.get(ruin.new State(2, 1)));
+      }  
+      ...
+    }
+
+The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/standalone/GamblersRuin.java).
+
 ### Inventory control
 
 Consider a 3-period inventory control problem. At the beginning of each period the firm should decide how many units of a product should be produced. If production takes place for x units, where x \> 0, we incur a production cost c(x). This cost comprises both a fix and a variable component: c(x) = 0, if x = 0; c(x) = 3+2x, otherwise.
   
 Production in each period cannot exceed 4 units. Demand in each period takes two possible values: 1 or 2 units with equal probability (0.5). Demand is observed in each period only after production has occurred. After meeting current period's demand holding cost of $1 per unit is incurred for any item that is carried over from one period to the next. Because of limited capacity the inventory at the end of each period cannot exceed 3 units. All demand should be met on time (no backorders). If at the end of the planning horizon (i.e. period 3) the firm still has units in stock, these can be salvaged at $2 per unit. The initial inventory is 1 unit.
+
+(work in progress...)

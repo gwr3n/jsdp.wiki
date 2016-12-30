@@ -14,7 +14,7 @@ We discuss two examples of how Stochastic Dynamic Programming can be implemented
 
 ### Gambler's ruin
 
-This problem is taken from W. L. Winston, Operations Research: Applications and Algorithms (7th Edition), Duxbury Press, 2003, chap. 19, example 3.
+This problem is adapted from W. L. Winston, Operations Research: Applications and Algorithms (7th Edition), Duxbury Press, 2003, chap. 19, example 3.
   
 A gambler has `initialWealth`. She is allowed to play a game of chance over a given `betHorizon`, and her goal is to maximize her probability of ending up with a least `targetWealth`. 
   

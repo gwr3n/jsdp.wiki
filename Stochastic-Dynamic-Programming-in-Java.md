@@ -38,19 +38,64 @@ In file `GamblersRuin.java` we create the following class
       int betHorizon;
       double targetWealth;
       double[][] pmf;
+      ...
     }
 
 with member variables `betHorizon`, which denotes the number of games we allow, `targetWealth`, which denotes our target wealth at the end of the `betHorizon`, and `pmf` a two dimensional array that records a given probability mass function describing the probability of winning/losing a game and the associated payoff/loss.
 
 We define the following constructor
 
-    public GamblersRuin(double targetWealth,
-                        int betHorizon,
-                        double[][] pmf) {
-       this.targetWealth = targetWealth;
-       this.betHorizon = betHorizon;
-       this.pmf = pmf;
+    public class GamblersRuin {
+      ...
+      public GamblersRuin(double targetWealth,
+                          int betHorizon,
+                          double[][] pmf) {
+         this.targetWealth = targetWealth;
+         this.betHorizon = betHorizon;
+         this.pmf = pmf;
+      }
+      ...
     }
+
+and we introduce a nested class to model the state of the system
+
+    public class GamblersRuin {
+      ...
+      class State{
+        int period;
+        double money;
+
+        public State(int period, double money){
+           this.period = period;
+           this.money = money;
+        }
+
+        public double[] getFeasibleActions(){
+           return actionGenerator.apply(this);
+        }
+      
+        @Override
+        public int hashCode(){
+           String hash = "";
+           hash = (hash + period) + "_" + money;
+           return hash.hashCode();
+        }
+
+        @Override
+        public boolean equals(Object o){
+           if(o instanceof State)
+              return  ((State) o).period == this.period &&
+                      ((State) o).money == this.money;
+           else
+              return false;
+        }
+
+        @Override
+        public String toString(){
+           return this.period + " " + this.money;
+        }
+        ...
+     }
 
 ### Inventory control
 

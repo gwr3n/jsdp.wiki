@@ -97,6 +97,69 @@ and we introduce a nested class to model the state of the system
         ...
      }
 
+method `hashCode()` is needed because we will store states in hashtables, which require each state to be uniquely identified by a hashcode for direct indexing; method `getFeasibleActions()' relies on `actionGenerator` a function defined as follows 
+
+    public class GamblersRuin {
+      ...
+      Function<State, double[]> actionGenerator;
+      ...
+    }
+
+One should recall that for each state, we must be able to generate all feasible actions. For the moment, we leave `actionGenerator` unimplemented. We will later define an appropriate lambda expression that returns the appropriate set of actions for each relevant state. 
+
+In addition to the above functional interface we also define
+
+    public class GamblersRuin {
+      ...
+      @FunctionalInterface
+      interface StateTransitionFunction <S, A, R> { 
+        public S apply (S s, A a, R r);
+      }
+   
+      public StateTransitionFunction<State, Double, Double> stateTransition;
+
+      @FunctionalInterface
+      interface ImmediateValueFunction <S, A, R, V> { 
+         public V apply (S s, A a, R r);
+      }
+
+      public ImmediateValueFunction<State, Double, Double, Double> immediateValueFunction;
+      ...
+   }
+
+capturing 
+* the state transition function, that is a function that, given a state, an action, and a random outcome, returns the associated future state, and 
+* the immediate value function, that is a function that, given a state, an action, and a random outcome, returns the associated immediate cost/profit
+
+We have now defined all relevant constructs that are necessary to set up our forward recursion procedure
+
+public class GamblersRuin {
+      ...
+Map<State, Double> cacheActions = new HashMap<>();
+   Map<State, Double> cacheValueFunction = new HashMap<>();
+   double f(State state){
+      return cacheValueFunction.computeIfAbsent(state, s -> {
+         double val= Arrays.stream(s.getFeasibleActions())
+                           .map(bet -> Arrays.stream(pmf)
+                                             .mapToDouble(p -> p[1]*immediateValueFunction.apply(s, bet, p[0])+
+                                                               (s.period < this.betHorizon ?
+                                                               p[1]*f(stateTransition.apply(s, bet, p[0])) : 0))
+                                             .sum())
+                           .max()
+                           .getAsDouble();
+         double bestBet = Arrays.stream(s.getFeasibleActions())
+                                .filter(bet -> Arrays.stream(pmf)
+                                                     .mapToDouble(p -> p[1]*immediateValueFunction.apply(s, bet, p[0])+
+                                                                       (s.period < this.betHorizon ?
+                                                                       p[1]*f(stateTransition.apply(s, bet, p[0])) : 0))
+                                                     .sum() == val)
+                                .findAny()
+                                .getAsDouble();
+         cacheActions.putIfAbsent(s, bestBet);
+         return val;
+      });
+   }
+
 ### Inventory control
 
 Consider a 3-period inventory control problem. At the beginning of each period the firm should decide how many units of a product should be produced. If production takes place for x units, where x \> 0, we incur a production cost c(x). This cost comprises both a fix and a variable component: c(x) = 0, if x = 0; c(x) = 3+2x, otherwise.

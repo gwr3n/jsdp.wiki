@@ -128,8 +128,8 @@ In addition to the above functional interface we also define
    }
 
 capturing 
-* the state transition function, that is a function that, given a state, an action, and a random outcome, returns the associated future state, and 
-* the immediate value function, that is a function that, given a state, an action, and a random outcome, returns the associated immediate cost/profit
+* the state transition function, a function that, given a state, an action, and a random outcome, returns the associated future state; and 
+* the immediate value function, a function that, given a state, an action, and a random outcome, returns the associated immediate cost/profit.
 
 We have now defined all relevant constructs that are necessary to set up our forward recursion procedure
 

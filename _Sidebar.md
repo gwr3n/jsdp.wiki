@@ -12,4 +12,4 @@
 
 [[The jsdp Library]]
 
-[[Sample applications]]
+[[Sample Applications]]

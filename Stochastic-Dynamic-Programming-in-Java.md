@@ -162,6 +162,8 @@ We have now defined all relevant constructs that are necessary to set up our for
       ...
    }
 
+the procedure directly implements the functional equation _f_[_t_,_s_]. It relies on [memoization](https://en.wikipedia.org/wiki/Memoization) to store the value of the functional equation for states that have been already visited. This ensures that states are not processed more than once.
+
 ### Inventory control
 
 Consider a 3-period inventory control problem. At the beginning of each period the firm should decide how many units of a product should be produced. If production takes place for x units, where x \> 0, we incur a production cost c(x). This cost comprises both a fix and a variable component: c(x) = 0, if x = 0; c(x) = 3+2x, otherwise.

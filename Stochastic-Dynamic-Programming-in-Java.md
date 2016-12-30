@@ -247,7 +247,10 @@ Finally, we set up the problem parameters and we call relevant methods to obtain
       ...
     }
 
-The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/standalone/GamblersRuin.java).
+The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/standalone/GamblersRuin.java). After compiling and running the code the output obtained is
+
+    f_1(2)=0.19840000000000002
+    b_2(1)=1.0
 
 ### Inventory control
 

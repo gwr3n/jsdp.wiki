@@ -10,7 +10,7 @@ Tutorials on Java collections, streams, and MapReduce operations can be accessed
 
 ## Applications
 
-We discuss two examples of how Stochastic Dynamic Programming can be implemented in Java, the relevant code can be found in package [jsdp.app.standalone](https://github.com/gwr3n/jsdp/tree/master/jsdp/src/main/java/jsdp/app/standalone); please note that these examples do not rely on the jsdp library; rather, they illustrate core modelling constructs which jsdp is built upon.
+We discuss two examples of how Stochastic Dynamic Programming can be implemented in Java, the relevant code can be found in package [jsdp.app.standalone](https://github.com/gwr3n/jsdp/tree/master/jsdp/src/main/java/jsdp/app/standalone); please note that these examples do not rely on the jsdp library; rather, they illustrate core modelling constructs and abstractions which jsdp is built upon.
 
 ### Gambler's ruin
 

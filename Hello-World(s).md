@@ -1,4 +1,4 @@
-There are a number of sample applications that come with the library and that can be immediately executed; these applications are stored in package `jsdp.app`. 
+There are a number of sample applications that come with the library and that can be immediately executed; these applications are stored in package [jsdp.app](https://github.com/gwr3n/jsdp/tree/master/jsdp/src/main/java/jsdp/app). 
 
 Our portfolio include
 * a number of applications in the area of stochastic lot sizing - package `jsdp.app.inventory`

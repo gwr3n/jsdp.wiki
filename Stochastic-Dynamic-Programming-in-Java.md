@@ -24,6 +24,24 @@ On any play of the game, the gambler may not bet more money than she has availab
   
 Determine a betting strategy that will maximize the gambler's probability of attaining a wealth of at least $`targetWealth` by the end of the betting horizon. 
 
+We will rely on the following libraries
+
+    import java.util.Arrays;
+    import java.util.HashMap;
+    import java.util.Map;
+    import java.util.function.Function;
+    import java.util.stream.DoubleStream;
+
+In file `GamblersRuin.java` we create the following Class
+
+    public class GamblersRuin {
+      int betHorizon;
+      double targetWealth;
+      double[][] pmf;
+    }
+
+with member variables `betHorizon`, which denotes the number of games we allow, `targetWealth`, which denotes our target wealth at the end of the `betHorizon`, and `pmf` a two dimensional array that records a given probability mass function describing the probability of winning/losing a game and the associated payoff/loss.
+
 ### Inventory control
 
 Consider a 3-period inventory control problem. At the beginning of each period the firm should decide how many units of a product should be produced. If production takes place for x units, where x \> 0, we incur a production cost c(x). This cost comprises both a fix and a variable component: c(x) = 0, if x = 0; c(x) = 3+2x, otherwise.

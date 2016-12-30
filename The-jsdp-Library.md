@@ -4,4 +4,4 @@ The library features off-the-shelf algorithms (forward recursion, backward recur
 
 In what follows, we will survey key modelling constructs offered by jsdp and we will demonstrate its flexibility on a well-known problem from stochastic inventory control.
 
-## The jsdp Library
+## Key library classes

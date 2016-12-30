@@ -162,7 +162,7 @@ We have now defined all relevant constructs that are necessary to set up our for
       ...
    }
 
-the procedure directly implements the functional equation _f_[_t_,_s_]. It relies on [memoization](https://en.wikipedia.org/wiki/Memoization) to store the value of the functional equation for states that have been already visited. This ensures that states are not processed more than once.
+the procedure directly implements the functional equation _f_[_t_,_s_]. It relies on [memoization](https://en.wikipedia.org/wiki/Memoization) - method `computeIfAbsent()` - to store the value of the functional equation for states that have been already visited. This ensures that states are not processed more than once.
 
 Finally, we define our `main` method.
 

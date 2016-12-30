@@ -133,31 +133,33 @@ capturing
 
 We have now defined all relevant constructs that are necessary to set up our forward recursion procedure
 
-public class GamblersRuin {
+    public class GamblersRuin {
       ...
-Map<State, Double> cacheActions = new HashMap<>();
-   Map<State, Double> cacheValueFunction = new HashMap<>();
-   double f(State state){
-      return cacheValueFunction.computeIfAbsent(state, s -> {
-         double val= Arrays.stream(s.getFeasibleActions())
-                           .map(bet -> Arrays.stream(pmf)
-                                             .mapToDouble(p -> p[1]*immediateValueFunction.apply(s, bet, p[0])+
-                                                               (s.period < this.betHorizon ?
-                                                               p[1]*f(stateTransition.apply(s, bet, p[0])) : 0))
-                                             .sum())
-                           .max()
-                           .getAsDouble();
-         double bestBet = Arrays.stream(s.getFeasibleActions())
-                                .filter(bet -> Arrays.stream(pmf)
-                                                     .mapToDouble(p -> p[1]*immediateValueFunction.apply(s, bet, p[0])+
-                                                                       (s.period < this.betHorizon ?
-                                                                       p[1]*f(stateTransition.apply(s, bet, p[0])) : 0))
-                                                     .sum() == val)
-                                .findAny()
-                                .getAsDouble();
-         cacheActions.putIfAbsent(s, bestBet);
-         return val;
-      });
+      Map<State, Double> cacheActions = new HashMap<>();
+      Map<State, Double> cacheValueFunction = new HashMap<>();
+      double f(State state){
+         return cacheValueFunction.computeIfAbsent(state, s -> {
+            double val= Arrays.stream(s.getFeasibleActions())
+                              .map(bet -> Arrays.stream(pmf)
+                                                .mapToDouble(p -> p[1]*immediateValueFunction.apply(s, bet, p[0])+
+                                                                  (s.period < this.betHorizon ?
+                                                                  p[1]*f(stateTransition.apply(s, bet, p[0])) : 0))
+                                                .sum())
+                              .max()
+                              .getAsDouble();
+            double bestBet = Arrays.stream(s.getFeasibleActions())
+                                   .filter(bet -> Arrays.stream(pmf)
+                                                        .mapToDouble(p -> p[1]*immediateValueFunction.apply(s, bet, p[0])+
+                                                                          (s.period < this.betHorizon ?
+                                                                          p[1]*f(stateTransition.apply(s, bet, p[0])) : 0))
+                                                        .sum() == val)
+                                   .findAny()
+                                   .getAsDouble();
+            cacheActions.putIfAbsent(s, bestBet);
+            return val;
+         });
+      }
+      ...
    }
 
 ### Inventory control

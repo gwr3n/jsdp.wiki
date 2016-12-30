@@ -8,7 +8,7 @@ This problem is taken from W. L. Winston, Operations Research: Applications and 
   
 A gambler has `initialWealth`. She is allowed to play a game of chance over a given `betHorizon`, and her goal is to maximize her probability of ending up with a least `targetWealth`. 
   
-If the gambler bets $b on a play of the game, then with probability p, she wins the game and increases her capital position by $b; with probability (1-p), she loses the game and decreases her capital by $b. 
+If the gambler bets $_b_ on a play of the game, then with probability _p_, she wins the game and increases her capital position by $_b_; with probability (1-p), she loses the game and decreases her capital by $_b_. 
   
 On any play of the game, the gambler may not bet more money than she has available.
   

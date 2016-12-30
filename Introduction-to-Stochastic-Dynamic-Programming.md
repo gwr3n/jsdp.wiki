@@ -20,7 +20,7 @@ To model problems such as the one just presented via Stochastic Dynamic Program 
 * The finite set _S_[_t_] of possible **states** in which the system may be found in period _t=1,...,T_
 * The finite set _A_[_s_] of possible **actions** that may be taken in state _s_ belonging to _S_[_t_]
 * The **immediate cost** (resp. profit) incurred if action _a_ belonging to _A_[_s_] is taken in state _s_
-* The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _s_
+* The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _i_
 * The **functional equation** _f_[_s_] denoting the minimum expected total cost (resp. maximum expected total profit) incurred over periods _t,t+1,...,T_ when the system is in state _s_ belonging to _S_[_t_] at the beginning of period _t_.
 
 Let the initial state of the system at the beginning of period 1 be _i_, the goal in Stochastic Dynamic Programming is to determine _f_[_i_].

@@ -12,10 +12,10 @@ If the gambler bets $_b_ on a play of the game, then with probability 0.4 she wi
   
 On any play of the game, the gambler may not bet more money than she has available.
   
-Determine a betting strategy that will maximize the gambler's probability of attaining a wealth of at least $`targetWealth` by the end of the betting horizon. 
+Determine a betting strategy that will maximize the gambler's probability of attaining a wealth of at least $6 by the end of the betting horizon. 
 
 ##General structure of a Stochastic Dynamic Program
-To model a problem such as the one just presented as a Stochastic Dynamic Program one has to specify 
+To model problems such as the one just presented via Stochastic Dynamic Program one has to specify 
 * A planning horizon comprising _T_ periods
 * The finite set _S_[t] of possible **states** in which the system may be found in period _t_ belonging to _T_
 * The finite set _A_[_s_] of possible **actions** that may be taken in state _s_ belonging to _S_[_t_]
@@ -24,3 +24,5 @@ To model a problem such as the one just presented as a Stochastic Dynamic Progra
 * The **functional equation** _f_[_s_] denoting the minimum expected total cost (resp. maximum expected total profit) incurred over periods _t,t+1,...,T_ when the system is in state _s_ belonging to _S_[_t_] at the beginning of period _t_.
 
 Let the initial state of the system at the beginning of period 1 be _i_, the goal in Stochastic Dynamic Programming is to determine _f_[_i_].
+
+## Gambler's ruin as a Stochastic Dynamic Program

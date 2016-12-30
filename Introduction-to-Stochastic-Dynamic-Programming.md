@@ -2,7 +2,7 @@
 
 For a comprehensive discussion on Stochastic Dynamic Programming please refer to Bellman's [Dynamic Programming](https://www.amazon.co.uk/Dynamic-Programming-Dover-Computer-Science/dp/0486428095) book.
 
-#A motivating example: Gambler's ruin
+##A motivating example: Gambler's ruin
 
 This problem is taken from W. L. Winston, Operations Research: Applications and Algorithms (7th Edition), Duxbury Press, 2003, chap. 19, example 3.
   
@@ -14,4 +14,13 @@ On any play of the game, the gambler may not bet more money than she has availab
   
 Determine a betting strategy that will maximize the gambler's probability of attaining a wealth of at least $`targetWealth` by the end of the betting horizon. 
 
-#General structure of a Stochastic Dynamic Program
+##General structure of a Stochastic Dynamic Program
+To model a problem such as the one just presented as a Stochastic Dynamic Program one has to specify 
+* A planning horizon comprising _T_ periods
+* The finite set _S_[t] of possible **states** in which the system may be found in period _t_ belonging to _T_
+* The finite set _A_[_s_] of possible **actions** that may be taken in state _s_ belonging to _S_[_t_]
+* The **immediate cost** (resp. profit) incurred if action _a_ belonging to _A_[_s_] is taken in state _s_
+* The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _s_
+* The **functional equation** _f_[_s_] denoting the minimum expected total cost (resp. maximum expected total profit) incurred over periods _t,t+1,...,T_ when the system is in state _s_ belonging to _S_[_t_] at the beginning of period _t_.
+
+Let the initial state of the system at the beginning of period 1 be _i_, the goal in Stochastic Dynamic Programming is to determine _f_[_i_].

@@ -32,7 +32,7 @@ We will rely on the following libraries
     import java.util.function.Function;
     import java.util.stream.DoubleStream;
 
-In file `GamblersRuin.java` we create the following Class
+In file `GamblersRuin.java` we create the following class
 
     public class GamblersRuin {
       int betHorizon;
@@ -41,6 +41,16 @@ In file `GamblersRuin.java` we create the following Class
     }
 
 with member variables `betHorizon`, which denotes the number of games we allow, `targetWealth`, which denotes our target wealth at the end of the `betHorizon`, and `pmf` a two dimensional array that records a given probability mass function describing the probability of winning/losing a game and the associated payoff/loss.
+
+We define the following constructor
+
+    public GamblersRuin(double targetWealth,
+                        int betHorizon,
+                        double[][] pmf) {
+       this.targetWealth = targetWealth;
+       this.betHorizon = betHorizon;
+       this.pmf = pmf;
+    }
 
 ### Inventory control
 

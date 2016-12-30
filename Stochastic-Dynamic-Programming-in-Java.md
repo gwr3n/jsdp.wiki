@@ -255,4 +255,7 @@ Consider a 3-period inventory control problem. At the beginning of each period t
   
 Production in each period cannot exceed 4 units. Demand in each period takes two possible values: 1 or 2 units with equal probability (0.5). Demand is observed in each period only after production has occurred. After meeting current period's demand holding cost of $1 per unit is incurred for any item that is carried over from one period to the next. Because of limited capacity the inventory at the end of each period cannot exceed 3 units. All demand should be met on time (no backorders). If at the end of the planning horizon (i.e. period 3) the firm still has units in stock, these can be salvaged at $2 per unit. The initial inventory is 1 unit.
 
-(work in progress...)
+Our modelling strategy neatly follows the steps presented for the previous example. Once more, we introduce a class to capture system states, functional interfaces to capture actions, state transitions, and costs associated with a given state.
+
+The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/standalone/InventoryControl.java).
+

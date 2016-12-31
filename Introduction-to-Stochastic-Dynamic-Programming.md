@@ -27,6 +27,8 @@ Let the initial state of the system at the beginning of period 1 be _i_, the goa
 
 ## Gambler's ruin as a Stochastic Dynamic Program
 
+We formulate Gambler's ruin as a Stochastic Dynamic Program.
+
 * There are T=4 games in the **planning horizon**
 * The **state** _s_ in period _t_ represents the initial wealth at the beginning of period _t_
 * The **action** given state _s_ in period _t_ is the bet amount _b_

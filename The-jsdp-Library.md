@@ -24,7 +24,7 @@ The abstraction for the functional equation is provided by class `Recursion`, wh
 
 Consider a _T_-period inventory control problem. At the beginning of each period the firm should decide how many units of a product should be produced. If production takes place for _x_ units, where _x_ \> 0, we incur a production cost _c_(_x_). This cost comprises both a fix and a variable component: _c_(_x_) = 0, if _x_ = 0; _c_(_x_) = _a+v*x_, otherwise. The order is delivered immediately at the beginning of the period.
   
-Demand in each period _t_ is normally distributed with mean `meanDemand[t]` and coefficient of variation `coefficientOfVariation`. Demand is observed in each period only after production has occurred. 
+Demand in each period _t_ is normally distributed with known mean and coefficient of variation. Demand is observed in each period only after production has occurred. 
 
 After meeting current period's demand holding cost of $_h_ per unit is incurred for any item that is carried over from one period to the next. Unmet demand in any given period is backordered at cost $_b_ per unit per period. 
 

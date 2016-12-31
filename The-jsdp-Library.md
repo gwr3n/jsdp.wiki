@@ -22,11 +22,33 @@ The abstraction for the functional equation is provided by class `Recursion`, wh
 
 ## A Motivating Example: Stochastic Inventory Control
 
-Consider a _T_-period inventory control problem. At the beginning of each period the firm should decide how many units of a product should be produced. If production takes place for _x_ units, where _x_ \> 0, we incur a production cost _c_(_x_). This cost comprises both a fix and a variable component: _c_(_x_) = 0, if _x_ = 0; _c_(_x_) = _a+v*x_, otherwise.
+Consider a _T_-period inventory control problem. At the beginning of each period the firm should decide how many units of a product should be produced. If production takes place for _x_ units, where _x_ \> 0, we incur a production cost _c_(_x_). This cost comprises both a fix and a variable component: _c_(_x_) = 0, if _x_ = 0; _c_(_x_) = _a+v*x_, otherwise. The order is delivered immediately at the beginning of the period.
   
-Demand in each period _t_ is normally distributed with mean `meanDemand[t]` and coefficient of variation `coefficientOfVariation`. Demand is observed in each period only after production has occurred. After meeting current period's demand holding cost of $_h_ per unit is incurred for any item that is carried over from one period to the next. Unmet demand in any given period is backordered at cost $_b_ per unit per period. The initial inventory is `initialInventory` units.
+Demand in each period _t_ is normally distributed with mean `meanDemand[t]` and coefficient of variation `coefficientOfVariation`. Demand is observed in each period only after production has occurred. 
+
+After meeting current period's demand holding cost of $_h_ per unit is incurred for any item that is carried over from one period to the next. Unmet demand in any given period is backordered at cost $_b_ per unit per period. 
+
+The initial inventory is `initialInventory` units.
 
 ## Stochastic Inventory Control as a Stochastic Dynamic Program
+
+We formulate the stochastic inventory control problem as a Stochastic Dynamic Program.
+
+* There are T periods in the **planning horizon**
+* The **state** _s_ in period _t_ represents the initial inventory level at the beginning of period _t_
+* The **action** given state _s_ in period _t_ is the order quantity _Q_
+* The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _i_ is derived from the probability distribution of the demand _d_ in period _t_
+* The **immediate cost** c(_t,s,Q_) incurred if action _Q_ is taken in state _s_ at the beginning of period _t_ is  
+_a_+E[_h_ max(_s+Q-d_,0)+p min(_s+Q-d_,0)] if Q \> 0, E[_h_ max(_s+Q-d_,0)+p min(_s+Q-d_,0)] otherwise
+
+The **functional equation** is 
+
+v(t,s)=min c(t,s,Q) + E[v(t+1,s+Q-d)]
+
+with boundary condition v(T,s)=min c(T,s,Q).
+
+Given the functional equation, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.
+
 
 ## Stochastic Inventory Control via jsdp
 

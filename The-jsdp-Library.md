@@ -7,3 +7,5 @@ The library features off-the-shelf algorithms (forward recursion, backward recur
 In what follows, we will survey key modelling constructs offered by jsdp and we will demonstrate its flexibility on a well-known problem from stochastic inventory control.
 
 ## Key library classes
+
+[Javadoc](https://github.com/gwr3n/jsdp/blob/gh-pages/javadoc/index.html)

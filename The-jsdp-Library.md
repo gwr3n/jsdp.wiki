@@ -8,4 +8,4 @@ In what follows, we will survey key modelling constructs offered by jsdp and we 
 
 ## Key library classes
 
-[Javadoc](https://github.com/gwr3n/jsdp/blob/gh-pages/javadoc/index.html)
+[Javadoc](http://gwr3n.github.io/jsdp/javadoc/index.html)

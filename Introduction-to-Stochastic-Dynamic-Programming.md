@@ -26,9 +26,16 @@ To model problems such as the one just presented via Stochastic Dynamic Program 
 Let the initial state of the system at the beginning of period 1 be _i_, the goal in Stochastic Dynamic Programming is to determine _f_[1,_i_].
 
 ## Gambler's ruin as a Stochastic Dynamic Program
-Let _f_[_t,s_] be the probability that, by the end of game 4, the gambler has at least $6, given that she has $_s_ at the beginning of game _t_. We define _b_[_t,s_] a bet that attains _f_[_t,s_].
 
-At the beginning of game 4 
+* There are T=4 games in the **planning horizon**
+* The **state** _s_ in period _t_ represents the initial wealth at the beginning of period _t_
+* The **action** given state _s_ in period _t_ is the bet amount _b_
+* The **immediate profit** incurred if action _a_ is taken in state _s_ is given by the expected value 0.4_f_[_t_+1,_s+b_]+0.6_f_[_t_+1,_s-b_]
+* The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _i_ is easily derived from the probability of winning a game (0.4)
+
+To derive the **functional equation** let _f_[_t,s_] be the probability that, by the end of game 4, the gambler has at least $6, given that she has $_s_ at the beginning of game _t_. 
+
+Define _b_[_t,s_] a bet that attains _f_[_t,s_]. At the beginning of game 4 
 * if _s_<3 it is impossible to attain the goal, i.e. _f_[4,_s_]=0 for _s_<3
 * if _s_>5 the goal is attained, i.e _f_[4,_s_]=1 for _s_>5
 * if 3<_s_<6 the gambler should bet enough to attain the goal, i.e. _f_[4,_s_]=0.4 for 3<_s_<6
@@ -39,7 +46,7 @@ _f_[_t,s_]=max 0.4_f_[_t_+1,_s+b_]+0.6_f_[_t_+1,_s-b_]
 
 where _b_ ranges in 0,...,_s_. 
 
-As we will see, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.
+Given the functional equation, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.
  
 
 

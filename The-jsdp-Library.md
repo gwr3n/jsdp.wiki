@@ -28,7 +28,7 @@ Demand in each period _t_ is normally distributed with known mean and coefficien
 
 After meeting current period's demand holding cost of $_h_ per unit is incurred for any item that is carried over from one period to the next. Unmet demand in any given period is backordered at cost $_b_ per unit per period. 
 
-The initial inventory is `initialInventory` units.
+The initial inventory is known.
 
 ## Stochastic Inventory Control as a Stochastic Dynamic Program
 

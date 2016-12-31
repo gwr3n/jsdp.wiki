@@ -22,3 +22,6 @@ The abstraction for the functional equation is provided by class `Recursion`, wh
 
 ## A Motivating Example: Stochastic Inventory Control
 
+## Stochastic Inventory Control as a Stochastic Dynamic Program
+
+## Stochastic Inventory Control via jsdp

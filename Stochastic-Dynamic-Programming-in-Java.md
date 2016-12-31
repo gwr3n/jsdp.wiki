@@ -252,7 +252,7 @@ The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/
     f_1(2)=0.19840000000000002
     b_2(1)=1.0
 
-### Inventory control
+### Stochastic inventory control
 
 Consider a 3-period inventory control problem. At the beginning of each period the firm should decide how many units of a product should be produced. If production takes place for x units, where x \> 0, we incur a production cost c(x). This cost comprises both a fix and a variable component: c(x) = 0, if x = 0; c(x) = 3+2x, otherwise.
   

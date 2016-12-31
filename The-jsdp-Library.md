@@ -6,7 +6,7 @@ The library features off-the-shelf algorithms (forward recursion, backward recur
 
 In what follows, we will survey key modelling constructs offered by jsdp and we will demonstrate its flexibility on a well-known problem from stochastic inventory control.
 
-## Key library classes
+## Key Library Classes
 
 For a complete overview on the library classes please refer to the library [javadoc](http://gwr3n.github.io/jsdp/javadoc/index.html).
 
@@ -20,5 +20,5 @@ The key abstractions required to model a stochastic dynamic program are provided
 
 The abstraction for the functional equation is provided by class `Recursion`, which generalizes `BackwardRecursion` and `ForwardRecursion`.
 
-## A motivating example: stochastic inventory control
+## A Motivating Example: Stochastic Inventory Control
 

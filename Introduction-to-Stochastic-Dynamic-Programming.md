@@ -19,8 +19,8 @@ To model problems such as the one just presented via Stochastic Dynamic Program 
 * A **planning horizon** comprising _T_ periods
 * The finite set _S_[_t_] of possible **states** in which the system may be found in period _t=1,...,T_
 * The finite set _A_[_s_] of possible **actions** that may be taken in state _s_ belonging to _S_[_t_]
-* The **immediate cost** (resp. profit) incurred if action _a_ belonging to _A_[_s_] is taken in state _s_
 * The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _i_
+* The **immediate cost** (resp. profit) incurred if action _a_ belonging to _A_[_s_] is taken in state _s_
 * The **functional equation** _f_[_t,s_] denoting the minimum expected total cost (resp. maximum expected total profit) incurred over periods _t,t+1,...,T_ when the system is in state _s_ belonging to _S_[_t_] at the beginning of period _t_.
 
 Let the initial state of the system at the beginning of period 1 be _i_, the goal in Stochastic Dynamic Programming is to determine _f_[1,_i_].
@@ -32,8 +32,8 @@ We formulate Gambler's ruin as a Stochastic Dynamic Program.
 * There are T=4 games in the **planning horizon**
 * The **state** _s_ in period _t_ represents the initial wealth at the beginning of period _t_
 * The **action** given state _s_ in period _t_ is the bet amount _b_
-* The **immediate profit** incurred if action _a_ is taken in state _s_ is given by the expected value 0.4_f_[_t_+1,_s+b_]+0.6_f_[_t_+1,_s-b_]
 * The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _i_ is easily derived from the probability of winning a game (0.4)
+* The **immediate profit** incurred if action _a_ is taken in state _s_ is given by the expected value 0.4_f_[_t_+1,_s+b_]+0.6_f_[_t_+1,_s-b_]
 
 To derive the **functional equation** let _f_[_t,s_] be the probability that, by the end of game 4, the gambler has at least $6, given that she has $_s_ at the beginning of game _t_. Define _b_[_t,s_] a bet that attains _f_[_t,s_]. At the beginning of game 4 
 * if _s_<3 it is impossible to attain the goal, i.e. _f_[4,_s_]=0 for _s_<3

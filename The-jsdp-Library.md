@@ -8,4 +8,13 @@ In what follows, we will survey key modelling constructs offered by jsdp and we 
 
 ## Key library classes
 
-[Javadoc](http://gwr3n.github.io/jsdp/javadoc/index.html)
+For a complete overview on the library classes please refer to the library [javadoc](http://gwr3n.github.io/jsdp/javadoc/index.html).
+
+The key abstractions required to model a stochastic dynamic program are provided in package [jsdp.sdp](https://github.com/gwr3n/jsdp/tree/master/jsdp/src/main/java/jsdp/sdp). More specifically,
+
+* `State`
+* `Action`
+* `ImmediateValueFunction`
+* `StateTransitionFunction` and `RandomOutcomeFunction`
+
+The abstraction for the functional equation is provided by class `Recursion`, which generalizes `BackwardRecursion` and `ForwardRecursion`.

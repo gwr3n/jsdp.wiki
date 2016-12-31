@@ -19,3 +19,6 @@ The key abstractions required to model a stochastic dynamic program are provided
 * `StateTransitionFunction` and `RandomOutcomeFunction`
 
 The abstraction for the functional equation is provided by class `Recursion`, which generalizes `BackwardRecursion` and `ForwardRecursion`.
+
+## A motivating example: stochastic inventory control
+

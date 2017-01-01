@@ -38,8 +38,7 @@ We formulate the stochastic inventory control problem as a Stochastic Dynamic Pr
 * The **state** _s_ in period _t_ represents the initial inventory level at the beginning of period _t_
 * The **action** given state _s_ in period _t_ is the order quantity _Q_
 * The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _i_ is derived from the probability distribution of the demand _d_ in period _t_
-* The **immediate cost** c(_t,s,Q_) incurred if action _Q_ is taken in state _s_ at the beginning of period _t_ is  
-_a_+E[_h_ max(_s+Q-d_,0)+p min(_s+Q-d_,0)] if Q \> 0, E[_h_ max(_s+Q-d_,0)+p min(_s+Q-d_,0)] otherwise
+* The **immediate cost** c(_t,s,Q_) incurred if action _Q_ is taken in state _s_ at the beginning of period _t_ is _a_+E[_h_ max(_s+Q-d_,0)+p min(_s+Q-d_,0)] if Q \> 0, E[_h_ max(_s+Q-d_,0)+p min(_s+Q-d_,0)] otherwise
 
 The **functional equation** is 
 

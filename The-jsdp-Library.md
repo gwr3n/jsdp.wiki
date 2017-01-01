@@ -213,12 +213,17 @@ Finally, we proceed and apply backward recursion to solve the problem. The disco
 Backward recursion is invoked as follows.
       
     System.out.println("--------------Backward recursion--------------");
+
     recursion.runBackwardRecursionMonitoring();
+
     System.out.println();
+
     double ETC = recursion.getExpectedCost(initialInventory);
+
     StateDescriptorImpl initialState = new StateDescriptorImpl(0, initialInventory);
     double action = recursion.getOptimalAction(initialState).getAction();
     long percent = recursion.getMonitoringInterfaceBackward().getPercentCPU();
+
     System.out.println("Expected total cost (assuming an initial inventory level "+initialInventory+"): "+ETC);
     System.out.println("Optimal initial action: "+action);
     System.out.println("Time elapsed: "+recursion.getMonitoringInterfaceBackward().getTime());

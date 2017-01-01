@@ -2,6 +2,17 @@
 
 For a comprehensive discussion on Stochastic Dynamic Programming please refer to Bellman's [Dynamic Programming](https://www.amazon.co.uk/Dynamic-Programming-Dover-Computer-Science/dp/0486428095) book.
 
+##General structure of a Stochastic Dynamic Program
+To model problems such as the one just presented via Stochastic Dynamic Program one has to specify 
+* A **planning horizon** comprising _T_ periods
+* The finite set _S_[_t_] of possible **states** in which the system may be found in period _t=1,...,T_
+* The finite set _A_[_s_] of possible **actions** that may be taken in state _s_ belonging to _S_[_t_]
+* The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _i_
+* The **immediate cost** (resp. profit) incurred if action _a_ belonging to _A_[_s_] is taken in state _s_
+* The **functional equation** _f_[_t,s_] denoting the minimum expected total cost (resp. maximum expected total profit) incurred over periods _t,t+1,...,T_ when the system is in state _s_ belonging to _S_[_t_] at the beginning of period _t_.
+
+Let the initial state of the system at the beginning of period 1 be _i_, the goal in Stochastic Dynamic Programming is to determine _f_[1,_i_].
+
 ##A motivating example: Gambler's ruin
 
 This problem is adapted from W. L. Winston, Operations Research: Applications and Algorithms (7th Edition), Duxbury Press, 2003, chap. 19, example 3.
@@ -14,18 +25,7 @@ On any play of the game, the gambler may not bet more money than she has availab
   
 Determine a betting strategy that will maximize the gambler's probability of attaining a wealth of at least $6 by the end of the betting horizon. 
 
-##General structure of a Stochastic Dynamic Program
-To model problems such as the one just presented via Stochastic Dynamic Program one has to specify 
-* A **planning horizon** comprising _T_ periods
-* The finite set _S_[_t_] of possible **states** in which the system may be found in period _t=1,...,T_
-* The finite set _A_[_s_] of possible **actions** that may be taken in state _s_ belonging to _S_[_t_]
-* The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _i_
-* The **immediate cost** (resp. profit) incurred if action _a_ belonging to _A_[_s_] is taken in state _s_
-* The **functional equation** _f_[_t,s_] denoting the minimum expected total cost (resp. maximum expected total profit) incurred over periods _t,t+1,...,T_ when the system is in state _s_ belonging to _S_[_t_] at the beginning of period _t_.
-
-Let the initial state of the system at the beginning of period 1 be _i_, the goal in Stochastic Dynamic Programming is to determine _f_[1,_i_].
-
-## Gambler's ruin as a Stochastic Dynamic Program
+### Gambler's ruin as a Stochastic Dynamic Program
 
 We formulate Gambler's ruin as a Stochastic Dynamic Program.
 
@@ -56,7 +56,7 @@ Production in each period cannot exceed 4 units. Demand in each period takes two
 
 Our modelling strategy neatly follows the steps presented for the previous example. Once more, we introduce a class to capture system states, as well as functional interfaces to capture actions, state transitions, and costs associated with a given state.
 
-## Stochastic Inventory Control as a Stochastic Dynamic Program
+### Stochastic Inventory Control as a Stochastic Dynamic Program
 
 We formulate the stochastic inventory control problem as a Stochastic Dynamic Program.
 

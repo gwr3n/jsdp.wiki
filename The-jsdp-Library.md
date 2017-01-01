@@ -51,83 +51,109 @@ Given the functional equation, an optimal betting policy can be obtained via **f
 
 ### Stochastic Inventory Control via jsdp
 
-Problem parameters
+We next illustrate how to model the previously introduced stochastic inventory control problem in jsdp.
+
+We create a class `StochasticInventoryControl` and build a `main` method as follows.
 
     public static void main(String args[]){
-      /*******************************************************************
-       * Problem parameters
-       */
-      double fixedOrderingCost = 300; 
-      double proportionalOrderingCost = 0; 
-      double holdingCost = 1;
-      double penaltyCost = 10;
-      
-      double[] meanDemand = {10,20,15,20,15,10};
-      double coefficientOfVariation = 0.2;
-      double truncationQuantile = 0.999;
-      
-      // Random variables
-
-      Distribution[] distributions = IntStream.iterate(0, i -> i + 1)
-                                              .limit(meanDemand.length)
-                                              //.mapToObj(i -> new NormalDist(meanDemand[i],meanDemand[i]*coefficientOfVariation)) //Alternative formulation using the normal distribution.
-                                              .mapToObj(i -> new PoissonDist(meanDemand[i]))
-                                              .toArray(Distribution[]::new);
-      double[] supportLB = IntStream.iterate(0, i -> i + 1)
-                                    .limit(meanDemand.length)
-                                    .mapToDouble(i -> NormalDist.inverseF(meanDemand[i],meanDemand[i]*coefficientOfVariation, 1-truncationQuantile))
-                                    .toArray();
-      double[] supportUB = IntStream.iterate(0, i -> i + 1)
-                                    .limit(meanDemand.length)
-                                    .mapToDouble(i -> NormalDist.inverseF(meanDemand[i],meanDemand[i]*coefficientOfVariation, truncationQuantile))
-                                    .toArray();
-      
-      double initialInventory = 0;
-    ...
+       ...
     }
 
-Model definition
+First we define problem parameters.
 
-    public static void main(String args[]){
-      ...
-      /*******************************************************************
-       * Model definition
-       */
+    /*******************************************************************
+     * Problem parameters
+     */
+    double fixedOrderingCost = 300; 
+    double proportionalOrderingCost = 0; 
+    double holdingCost = 1;
+    double penaltyCost = 10;
       
-      // State space
-      
-      double stepSize = 1;       //Stepsize must be 1 for discrete distributions
-      double minState = -50;
-      double maxState = 150;
-      StateImpl.setStateBoundaries(stepSize, minState, maxState);
+    double[] meanDemand = {10,20,15,20,15,10};
+    double coefficientOfVariation = 0.2;
+    
+We next define the quantile at which probability distributions used will be truncated.
 
-      // Actions
+    double truncationQuantile = 0.999;
       
-      Function<State, ArrayList<Action>> buildActionList = s -> {
-         StateImpl state = (StateImpl) s;
-         ArrayList<Action> feasibleActions = new ArrayList<Action>();
-         for(double i = state.getInitialState(); 
-             i <= StateImpl.getMaxState(); 
-             i += StateImpl.getStepSize()){
-            feasibleActions.add(new ActionImpl(state, i - state.getInitialState()));
-         }
-         return feasibleActions;
-      };
+We introduce probability distributions used in our model
+
+    // Random variables
+
+    Distribution[] distributions = IntStream.iterate(0, i -> i + 1)
+                                            .limit(meanDemand.length)
+                                            //.mapToObj(i -> new NormalDist(meanDemand[i],meanDemand[i]*coefficientOfVariation)) //Alternative formulation using the normal distribution.
+                                            .mapToObj(i -> new PoissonDist(meanDemand[i]))
+                                            .toArray(Distribution[]::new);
+    
+We create two arrays storing the lower bound and the upper bound of random variable supports.
+
+    double[] supportLB = IntStream.iterate(0, i -> i + 1)
+                                  .limit(meanDemand.length)
+                                  .mapToDouble(i -> distributions[i].inverseF(1-truncationQuantile))
+                                  .toArray();
+    double[] supportUB = IntStream.iterate(0, i -> i + 1)
+                                  .limit(meanDemand.length)
+                                  .mapToDouble(i -> distributions[i].inverseF(truncationQuantile))
+                                  .toArray();
+
+We define a variable representing the initial inventory level.
       
-      Function<State, Action> idempotentAction = s -> new ActionImpl(s, 0.0);
+    double initialInventory = 0;
+
+We then proceed to the model definition
+
+    /*******************************************************************
+     * Model definition
+     */
       
-      // Immediate Value Function
+The first step is to characterize the **state space**
+
+    // State space
       
-      ImmediateValueFunction<State, Action, Double> immediateValueFunction = (initialState, action, finalState) -> {
-         ActionImpl a = (ActionImpl)action;
-         StateImpl fs = (StateImpl)finalState;
-         double orderingCost = 
-               a.getAction() > 0 ? (fixedOrderingCost + a.getAction()*proportionalOrderingCost) : 0;
-         double holdingAndPenaltyCost =   
-               holdingCost*Math.max(fs.getInitialState(),0) + penaltyCost*Math.max(-fs.getInitialState(),0);
-         return orderingCost+holdingAndPenaltyCost;
-      };
+    double stepSize = 1;       //Stepsize must be 1 for discrete distributions
+    double minState = -50;     //Inventory level lower bound in each period
+    double maxState = 150;     //Inventory level upper bound in each period
+
+The following instruction bounds the state space
+
+    StateImpl.setStateBoundaries(stepSize, minState, maxState);
+
+Next we introduce a functional interface that dynamically computes the `ArrayList<Action> feasibleActions` that stores **feasible actions** for a given state `s`
+
+    // Actions
       
+    Function<State, ArrayList<Action>> buildActionList = s -> {
+       StateImpl state = (StateImpl) s;
+       ArrayList<Action> feasibleActions = new ArrayList<Action>();
+       for(double i = state.getInitialState(); 
+           i <= StateImpl.getMaxState(); 
+           i += StateImpl.getStepSize()){
+          feasibleActions.add(new ActionImpl(state, i - state.getInitialState()));
+       }
+       return feasibleActions;
+    };
+      
+The next functional interface defines the **idempotent action**: an action that does not affect the state variable.
+
+    Function<State, Action> idempotentAction = s -> new ActionImpl(s, 0.0);
+      
+The following functional interfaces define the **immediate value function**
+
+    // Immediate Value Function
+      
+    ImmediateValueFunction<State, Action, Double> immediateValueFunction = (initialState, action, finalState) -> {
+       ActionImpl a = (ActionImpl)action;
+       StateImpl fs = (StateImpl)finalState;
+       double orderingCost = 
+             a.getAction() > 0 ? (fixedOrderingCost + a.getAction()*proportionalOrderingCost) : 0;
+       double holdingAndPenaltyCost =   
+             holdingCost*Math.max(fs.getInitialState(),0) + penaltyCost*Math.max(-fs.getInitialState(),0);
+       return orderingCost+holdingAndPenaltyCost;
+    };
+      
+and the **random outcome function**, which - given present state, future state, and action chosen - returns the associated random outcome. This is essentially equivalent to defining the dynamics - i.e. state transition function - of the system.
+
       // Random Outcome Function
       
       RandomOutcomeFunction<State, Action, Double> randomOutcomeFunction = (initialState, action, finalState) -> {
@@ -136,29 +162,38 @@ Model definition
                                  ((StateImpl)finalState).getInitialState();
          return realizedDemand;
       };
-    ...
-    }
 
-Solution process
+To summarize, in order to model a problem the key steps are the following: bound the state space, define the functional interfaces to compute the action list, the immediate value function, and the random outcome function (i.e. state transition function) for the system. 
 
-    public static void main(String args[]){
-      ...
-      /*******************************************************************
-       * Solve
-       */
+Once these modeling components are defined, we can move to the solution process.
+
+    /*******************************************************************
+     * Solve
+     */
       
-      // Sampling scheme
+The first step is to determine if we want to sample the state space or to adopt an exhaustive state space enumeration. 
+
+`SamplingScheme.NONE` carries out an exhaustive state space enumeration; in the following example we will adopt simple random sampling.
+
+    // Sampling scheme
       
-      SamplingScheme samplingScheme = SamplingScheme.NONE;
-      int maxSampleSize = 100;
-      double reductionFactorPerStage = 1;
+    SamplingScheme samplingScheme = SamplingScheme.SIMPLE_RANDOM_SAMPLING;
+    int maxSampleSize = 100;
+    double reductionFactorPerStage = 1;
+
+the maximum sample size (`maxSampleSize`) refers to the sample size adopted for random variables at stage 1; if the reduction factor per stage (`reductionFactorPerStage`) is 1, this sample size will be adopted also in subsequent stages, otherwise the sample size in subsequent stages will shrink according to the rule 
+
+     Math.ceil(maxSamples/Math.pow(reductionFactorPerStage, period));
+
+where `period` denotes the stage for which we are computing the the sample size.
       
-      
-      // Value Function Processing Method: backward recursion
-      double discountFactor = 1.0;
-      int stateSpaceLowerBound = 10000000;
-      float loadFactor = 0.8F;
-      BackwardRecursionImpl recursion = new BackwardRecursionImpl(OptimisationDirection.MIN,
+Finally, we proceed and apply backward recursion to solve the problem. The discount factor (`discountFactor`) captures value discounting from one period to the next. `stateSpaceLowerBound` and `loadFactor` are parameters utilised to initialise hashtables. In this specific instance, we use `HashType.THASHMAP` as hash table. Enum `HashType` contains other possible choices, including a hash table (MapDB) that provide memory or disk storage.
+
+     // Value Function Processing Method: backward recursion
+     double discountFactor = 1.0;
+     int stateSpaceLowerBound = 10000000;
+     float loadFactor = 0.8F;
+     BackwardRecursionImpl recursion = new BackwardRecursionImpl(OptimisationDirection.MIN,
                                                                   distributions,
                                                                   supportLB,
                                                                   supportUB,
@@ -174,20 +209,35 @@ Solution process
                                                                   loadFactor,
                                                                   HashType.THASHMAP);
 
+Backward recursion is invoked as follows.
       
-      System.out.println("--------------Backward recursion--------------");
-      recursion.runBackwardRecursionMonitoring();
-      System.out.println();
-      double ETC = recursion.getExpectedCost(initialInventory);
-      StateDescriptorImpl initialState = new StateDescriptorImpl(0, initialInventory);
-      double action = recursion.getOptimalAction(initialState).getAction();
-      long percent = recursion.getMonitoringInterfaceBackward().getPercentCPU();
-      System.out.println("Expected total cost (assuming an initial inventory level "+initialInventory+"): "+ETC);
-      System.out.println("Optimal initial action: "+action);
-      System.out.println("Time elapsed: "+recursion.getMonitoringInterfaceBackward().getTime());
-      System.out.println("Cpu usage: "+percent+"% ("+Runtime.getRuntime().availableProcessors()+" cores)");
-      System.out.println();
-      ...
-    }
-
+    System.out.println("--------------Backward recursion--------------");
+    recursion.runBackwardRecursionMonitoring();
+    System.out.println();
+    double ETC = recursion.getExpectedCost(initialInventory);
+    StateDescriptorImpl initialState = new StateDescriptorImpl(0, initialInventory);
+    double action = recursion.getOptimalAction(initialState).getAction();
+    long percent = recursion.getMonitoringInterfaceBackward().getPercentCPU();
+    System.out.println("Expected total cost (assuming an initial inventory level "+initialInventory+"): "+ETC);
+    System.out.println("Optimal initial action: "+action);
+    System.out.println("Time elapsed: "+recursion.getMonitoringInterfaceBackward().getTime());
+    System.out.println("Cpu usage: "+percent+"% ("+Runtime.getRuntime().availableProcessors()+" cores)");
+    System.out.println();
+   
 The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/inventory/univariate/StochasticLotSizing.java).
+
+After running the code the output obtained is 
+
+--------------Backward recursion--------------
+21:51:35.556 [main] INFO  jsdp.sdp.BackwardRecursion - Generating states...
+21:51:37.558 [main] INFO  jsdp.sdp.BackwardRecursion - Processing period[5]...
+21:51:39.322 [main] INFO  jsdp.sdp.BackwardRecursion - Processing period[4]...
+21:51:40.622 [main] INFO  jsdp.sdp.BackwardRecursion - Processing period[3]...
+21:51:41.926 [main] INFO  jsdp.sdp.BackwardRecursion - Processing period[2]...
+21:51:43.129 [main] INFO  jsdp.sdp.BackwardRecursion - Processing period[1]...
+21:51:44.546 [main] INFO  jsdp.sdp.BackwardRecursion - Processing period[0]...
+
+Expected total cost (assuming an initial inventory level 0.0): 567.7537178866613
+Optimal initial action: 91.0
+Time elapsed: 10
+Cpu usage: 168% (4 cores)

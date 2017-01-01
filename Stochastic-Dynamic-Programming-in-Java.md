@@ -103,7 +103,7 @@ One should recall that for each state, we must be able to generate all feasible 
 
 In addition to the above functional interface we also define
 
-    public class GamblersRuin {
+    public class InventoryControl {
       ...
       @FunctionalInterface
       interface StateTransitionFunction <S, A, R> { 

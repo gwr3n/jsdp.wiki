@@ -70,6 +70,6 @@ For _t_<4 the functional equation is
 
 _f_[_t,s_]=max 0.4_f_[_t_+1,_s+b_]+0.6_f_[_t_+1,_s-b_]
 
-where _b_ ranges in 0,...,_s_. The aim is to find f[1,2].
+where _b_ ranges in 0,...,_s_; the aim is to find f[1,2].
 
 Given the functional equation, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.

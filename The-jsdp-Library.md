@@ -190,6 +190,7 @@ where `period` denotes the stage for which we are computing the the sample size.
 Finally, we proceed and apply backward recursion to solve the problem. The discount factor (`discountFactor`) captures value discounting from one period to the next. `stateSpaceLowerBound` and `loadFactor` are parameters utilised to initialise hashtables. In this specific instance, we use `HashType.THASHMAP` as hash table. Enum `HashType` contains other possible choices, including a hash table (MapDB) that provide memory or disk storage.
 
      // Value Function Processing Method: backward recursion
+
      double discountFactor = 1.0;
      int stateSpaceLowerBound = 10000000;
      float loadFactor = 0.8F;

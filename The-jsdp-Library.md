@@ -51,4 +51,37 @@ Given the functional equation, an optimal betting policy can be obtained via **f
 
 #### Stochastic Inventory Control via jsdp
 
+   public static void main(String args[]){
+      /*******************************************************************
+       * Problem parameters
+       */
+      double fixedOrderingCost = 300; 
+      double proportionalOrderingCost = 0; 
+      double holdingCost = 1;
+      double penaltyCost = 10;
+      
+      double[] meanDemand = {20,40,10,20,5,10};
+      double coefficientOfVariation = 0.2;
+      double truncationQuantile = 0.99;
+      
+      // Random variables
+
+      Distribution[] distributions = IntStream.iterate(0, i -> i + 1)
+                                              .limit(meanDemand.length)
+                                              .mapToObj(i -> new NormalDist(meanDemand[i],meanDemand[i]*coefficientOfVariation))
+                                              //.mapToObj(i -> new PoissonDist(meanDemand[i]))
+                                              .toArray(Distribution[]::new);
+      double[] supportLB = IntStream.iterate(0, i -> i + 1)
+                                    .limit(meanDemand.length)
+                                    .mapToDouble(i -> NormalDist.inverseF(meanDemand[i],meanDemand[i]*coefficientOfVariation, 1-truncationQuantile))
+                                    .toArray();
+      double[] supportUB = IntStream.iterate(0, i -> i + 1)
+                                    .limit(meanDemand.length)
+                                    .mapToDouble(i -> NormalDist.inverseF(meanDemand[i],meanDemand[i]*coefficientOfVariation, truncationQuantile))
+                                    .toArray();
+      
+      double initialInventory = 0;
+   ...
+   }
+
 The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/inventory/univariate/StochasticLotSizing.java).

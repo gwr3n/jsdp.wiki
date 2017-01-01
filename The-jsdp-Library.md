@@ -62,16 +62,16 @@ Problem parameters
       double holdingCost = 1;
       double penaltyCost = 10;
       
-      double[] meanDemand = {20,40,10,20,5,10};
+      double[] meanDemand = {10,20,15,20,15,10};
       double coefficientOfVariation = 0.2;
-      double truncationQuantile = 0.99;
+      double truncationQuantile = 0.999;
       
       // Random variables
 
       Distribution[] distributions = IntStream.iterate(0, i -> i + 1)
                                               .limit(meanDemand.length)
-                                              .mapToObj(i -> new NormalDist(meanDemand[i],meanDemand[i]*coefficientOfVariation))
-                                              //.mapToObj(i -> new PoissonDist(meanDemand[i])) //Alternative code to model a Poisson demand
+                                              //.mapToObj(i -> new NormalDist(meanDemand[i],meanDemand[i]*coefficientOfVariation))
+                                              .mapToObj(i -> new PoissonDist(meanDemand[i]))
                                               .toArray(Distribution[]::new);
       double[] supportLB = IntStream.iterate(0, i -> i + 1)
                                     .limit(meanDemand.length)

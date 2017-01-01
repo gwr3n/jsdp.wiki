@@ -187,7 +187,7 @@ Solution process
       System.out.println("Time elapsed: "+recursion.getMonitoringInterfaceBackward().getTime());
       System.out.println("Cpu usage: "+percent+"% ("+Runtime.getRuntime().availableProcessors()+" cores)");
       System.out.println();
-    ...
+      ...
     }
 
 The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/inventory/univariate/StochasticLotSizing.java).

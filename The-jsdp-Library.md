@@ -139,4 +139,55 @@ Model definition
     ...
     }
 
+Solution process
+
+    public static void main(String args[]){
+      ...
+      /*******************************************************************
+       * Solve
+       */
+      
+      // Sampling scheme
+      
+      SamplingScheme samplingScheme = SamplingScheme.NONE;
+      int maxSampleSize = 100;
+      double reductionFactorPerStage = 1;
+      
+      
+      // Value Function Processing Method: backward recursion
+      double discountFactor = 1.0;
+      int stateSpaceLowerBound = 10000000;
+      float loadFactor = 0.8F;
+      BackwardRecursionImpl recursion = new BackwardRecursionImpl(OptimisationDirection.MIN,
+                                                                  distributions,
+                                                                  supportLB,
+                                                                  supportUB,
+                                                                  immediateValueFunction,
+                                                                  randomOutcomeFunction,
+                                                                  buildActionList,
+                                                                  idempotentAction,
+                                                                  discountFactor,
+                                                                  samplingScheme,
+                                                                  maxSampleSize,
+                                                                  reductionFactorPerStage,
+                                                                  stateSpaceLowerBound,
+                                                                  loadFactor,
+                                                                  HashType.THASHMAP);
+
+      
+      System.out.println("--------------Backward recursion--------------");
+      recursion.runBackwardRecursionMonitoring();
+      System.out.println();
+      double ETC = recursion.getExpectedCost(initialInventory);
+      StateDescriptorImpl initialState = new StateDescriptorImpl(0, initialInventory);
+      double action = recursion.getOptimalAction(initialState).getAction();
+      long percent = recursion.getMonitoringInterfaceBackward().getPercentCPU();
+      System.out.println("Expected total cost (assuming an initial inventory level "+initialInventory+"): "+ETC);
+      System.out.println("Optimal initial action: "+action);
+      System.out.println("Time elapsed: "+recursion.getMonitoringInterfaceBackward().getTime());
+      System.out.println("Cpu usage: "+percent+"% ("+Runtime.getRuntime().availableProcessors()+" cores)");
+      System.out.println();
+    ...
+    }
+
 The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/inventory/univariate/StochasticLotSizing.java).

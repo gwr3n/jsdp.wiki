@@ -30,7 +30,7 @@ After meeting current period's demand holding cost of $_h_ per unit is incurred 
 
 The initial inventory is known.
 
-### Stochastic Inventory Control as a Stochastic Dynamic Program
+#### Stochastic Inventory Control as a Stochastic Dynamic Program
 
 We formulate the stochastic inventory control problem as a Stochastic Dynamic Program.
 
@@ -49,6 +49,6 @@ with boundary condition v(T,s)=min c(T,s,Q).
 Given the functional equation, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.
 
 
-## Stochastic Inventory Control via jsdp
+#### Stochastic Inventory Control via jsdp
 
 The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/inventory/univariate/StochasticLotSizing.java).

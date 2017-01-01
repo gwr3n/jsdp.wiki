@@ -10,6 +10,6 @@
 
 # jsdp
 
-[[The Library]]
+[[The jsdp Library]]
 
 [[Sample Applications]]

@@ -51,6 +51,8 @@ Given the functional equation, an optimal betting policy can be obtained via **f
 
 #### Stochastic Inventory Control via jsdp
 
+Problem parameters
+
     public static void main(String args[]){
       /*******************************************************************
        * Problem parameters

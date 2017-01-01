@@ -163,7 +163,7 @@ and the **random outcome function**, which - given present state, future state, 
        return realizedDemand;
     };
 
-To summarize, in order to model a problem the key steps are the following: bound the state space, define the functional interfaces to compute the action list, the immediate value function, and the random outcome function (i.e. state transition function) for the system. 
+To summarize, in order to model a problem the key steps are the following: bound the state space, define the functional interfaces to compute the action list, the immediate value function, and the random outcome function for the system. 
 
 Once these modeling components are defined, we can move to the solution process.
 

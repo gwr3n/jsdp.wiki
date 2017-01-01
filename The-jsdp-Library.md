@@ -69,7 +69,7 @@ Given the functional equation, an optimal betting policy can be obtained via **f
       Distribution[] distributions = IntStream.iterate(0, i -> i + 1)
                                               .limit(meanDemand.length)
                                               .mapToObj(i -> new NormalDist(meanDemand[i],meanDemand[i]*coefficientOfVariation))
-                                              //.mapToObj(i -> new PoissonDist(meanDemand[i]))
+                                              //.mapToObj(i -> new PoissonDist(meanDemand[i])) //Alternative code to model a Poisson demand
                                               .toArray(Distribution[]::new);
       double[] supportLB = IntStream.iterate(0, i -> i + 1)
                                     .limit(meanDemand.length)

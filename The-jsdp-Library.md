@@ -44,7 +44,7 @@ The **functional equation** is
 
 v(t,s)=min c(t,s,Q) + E[v(t+1,s+Q-d)]
 
-with boundary condition v(T,s)=min c(T,s,Q).
+with boundary condition v(T,s)=min c(T,s,Q). Let _i_ be the initial inventory, the aim is to find v(1,i).
 
 Given the functional equation, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.
 

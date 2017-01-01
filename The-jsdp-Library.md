@@ -30,7 +30,7 @@ After meeting current period's demand holding cost of $_h_ per unit is incurred 
 
 The initial inventory is known.
 
-#### Stochastic Inventory Control as a Stochastic Dynamic Program
+### Stochastic Inventory Control as a Stochastic Dynamic Program
 
 We formulate the stochastic inventory control problem as a Stochastic Dynamic Program.
 
@@ -49,7 +49,7 @@ with boundary condition v(T,s)=min c(T,s,Q). Let _i_ be the initial inventory, t
 Given the functional equation, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.
 
 
-#### Stochastic Inventory Control via jsdp
+### Stochastic Inventory Control via jsdp
 
 Problem parameters
 

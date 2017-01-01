@@ -219,7 +219,6 @@ Backward recursion is invoked as follows.
     System.out.println();
 
     double ETC = recursion.getExpectedCost(initialInventory);
-
     StateDescriptorImpl initialState = new StateDescriptorImpl(0, initialInventory);
     double action = recursion.getOptimalAction(initialState).getAction();
     long percent = recursion.getMonitoringInterfaceBackward().getPercentCPU();

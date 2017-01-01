@@ -258,7 +258,240 @@ Consider a 3-period inventory control problem. At the beginning of each period t
   
 Production in each period cannot exceed 4 units. Demand in each period takes two possible values: 1 or 2 units with equal probability (0.5). Demand is observed in each period only after production has occurred. After meeting current period's demand holding cost of $1 per unit is incurred for any item that is carried over from one period to the next. Because of limited capacity the inventory at the end of each period cannot exceed 3 units. All demand should be met on time (no backorders). If at the end of the planning horizon (i.e. period 3) the firm still has units in stock, these can be salvaged at $2 per unit. The initial inventory is 1 unit.
 
-Our modelling strategy neatly follows the steps presented for the previous example. Once more, we introduce a class to capture system states, as well as functional interfaces to capture actions, state transitions, and costs associated with a given state.
+We introduce a class to capture system states, as well as functional interfaces to capture actions, state transitions, and costs associated with a given state.
 
-The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/standalone/InventoryControl.java).
+We will rely on the following libraries
+
+    import java.util.Arrays;
+    import java.util.HashMap;
+    import java.util.Map;
+    import java.util.function.Function;
+    import java.util.stream.DoubleStream;
+
+In file `InventoryControl.java` we create the following class
+
+    public class InventoryControl {
+      int planningHorizon;
+      double[][] pmf;
+      ...
+    }
+
+with member variables `planningHorizon`, which denotes the number of periods in the planning horizon, and `pmf` a two dimensional array that records a given probability mass function describing random demand in each period.
+
+We define the following constructor
+
+    public class InventoryControl {
+      ...
+      public InventoryControl(int planningHorizon,
+                              double[][] pmf) {
+         this.planningHorizon = planningHorizon;
+         this.pmf = pmf;
+      }
+      ...
+    }
+
+and we introduce a nested class to model the state of the system
+
+    public class InventoryControl {
+      ...
+      class State{
+         int period;
+         int initialInventory;
+
+         public State(int period, int initialInventory){
+            this.period = period;
+            this.initialInventory = initialInventory;
+         }
+
+         public double[] getFeasibleActions(){
+            return actionGenerator.apply(this);
+         }
+      
+         @Override
+         public int hashCode(){
+            String hash = "";
+            hash = (hash + period) + "_" + this.initialInventory;
+            return hash.hashCode();
+         }
+
+         @Override
+         public boolean equals(Object o){
+            if(o instanceof State)
+               return  ((State) o).period == this.period &&
+                       ((State) o).initialInventory == this.initialInventory;
+            else
+               return false;
+         }
+
+         @Override
+         public String toString(){
+            return this.period + " " + this.initialInventory;
+         }
+      }
+      ...
+    }
+
+method `hashCode()` is needed because we will store states in hashtables, which require each state to be uniquely identified by a hashcode for direct indexing; method `getFeasibleActions()` relies on `actionGenerator`, a function defined as follows 
+
+    public class InventoryControl {
+      ...
+      Function<State, double[]> actionGenerator;
+      ...
+    }
+
+One should recall that for each state, we must be able to generate all feasible actions. For the moment, we leave `actionGenerator` unimplemented. We will later define an appropriate lambda expression that returns the appropriate set of actions for each relevant state. 
+
+In addition to the above functional interface we also define
+
+    public class GamblersRuin {
+      ...
+      @FunctionalInterface
+      interface StateTransitionFunction <S, A, R> { 
+        public S apply (S s, A a, R r);
+      }
+   
+      public StateTransitionFunction<State, Double, Double> stateTransition;
+
+      @FunctionalInterface
+      interface ImmediateValueFunction <S, A, R, V> { 
+         public V apply (S s, A a, R r);
+      }
+
+      public ImmediateValueFunction<State, Double, Double, Double> immediateValueFunction;
+      ...
+   }
+
+capturing 
+* the state transition function, a function that, given a state, an action, and a random outcome, returns the associated future state; and 
+* the immediate value function, a function that, given a state, an action, and a random outcome, returns the associated immediate cost/profit.
+
+We have now defined all relevant constructs that are necessary to set up our forward recursion procedure
+
+    public class InventoryControl {
+      ...
+      Map<State, Double> cacheActions = new HashMap<>();
+      Map<State, Double> cacheValueFunction = new HashMap<>();
+      double f(State state){
+         return cacheValueFunction.computeIfAbsent(state, s -> {
+            double val= Arrays.stream(s.getFeasibleActions())
+                              .map(orderQty -> Arrays.stream(pmf)
+                                                     .mapToDouble(p -> p[1]*immediateValueFunction.apply(s, orderQty, p[0])+
+                                                                       (s.period < this.planningHorizon ?
+                                                                       p[1]*f(stateTransition.apply(s, orderQty, p[0])) : 0))
+                                                     .sum())
+                              .min()
+                              .getAsDouble();
+            double bestOrderQty = Arrays.stream(s.getFeasibleActions())
+                                        .filter(orderQty -> Arrays.stream(pmf)
+                                                                  .mapToDouble(p -> p[1]*immediateValueFunction.apply(s, orderQty, p[0])+
+                                                                                    (s.period < this.planningHorizon ?
+                                                                                    p[1]*f(stateTransition.apply(s, orderQty, p[0])):0))
+                                                                  .sum() == val)
+                                        .findAny()
+                                        .getAsDouble();
+            cacheActions.putIfAbsent(s, bestOrderQty);
+            return val;
+         });
+      }
+      ...
+   }
+
+the procedure directly implements the functional equation _f_[_t_,_s_]. It relies on [memoization](https://en.wikipedia.org/wiki/Memoization) - method `computeIfAbsent()` - to store the value of the functional equation for states that have been already visited. This ensures that states are not processed more than once.
+
+Finally, we define our `main` method.
+
+    public class InventoryControl {
+      ...
+      public static void main(String [] args){
+         int planningHorizon = 3;         //Planning horizon length
+         double fixedProductionCost = 3;  //Fixed production cost
+         double perUnitProductionCost = 2;//Per unit production cost
+         int warehouseCapacity = 3;      //Production capacity
+         double holdingCost = 1;          //Holding cost
+         double salvageValue = 2;         //Salvage value
+         int maxOrderQty = 4;             //Max order quantity
+         /**
+          * Probability mass function: Demand in each period takes two possible values: 1 or 2 units 
+          * with equal probability (0.5).
+          */
+         double pmf[][] = {{1,0.5},{2,0.5}}; 
+         int maxDemand =  (int) Arrays.stream(pmf).mapToDouble(v -> v[0]).max().getAsDouble();
+         int minDemand =  (int) Arrays.stream(pmf).mapToDouble(v -> v[0]).min().getAsDouble();
+         ...
+      }
+      ...
+    }
+
+and we introduce relevant lambda expressions that implement functional interfaces `actionGenerator`, `stateTransition`, and `immediateValueFunction`
+
+    public class InventoryControl {
+      ...
+      public static void main(String [] args){
+        ...
+        InventoryControl inventory = new InventoryControl(planningHorizon, pmf);
+      
+        /**
+         * This function returns the set of actions associated with a given state
+         */
+        inventory.actionGenerator = state ->{
+           int minQ = Math.max(maxDemand - state.initialInventory, 0);
+           return DoubleStream.iterate(minQ, orderQty -> orderQty + 1)
+                              .limit(Math.min(maxOrderQty, warehouseCapacity +  
+                                              minDemand - state.initialInventory - minQ) + 1)
+                              .toArray();
+        };
+      
+        /**
+         * State transition function; given a state, an action and a random outcome, the function
+         * returns the future state
+         */
+        inventory.stateTransition = (state, action, randomOutcome) -> 
+           inventory.new State(state.period + 1, (int) (state.initialInventory + action - randomOutcome));
+      
+        /**
+         * Immediate value function for a given state
+         */
+        inventory.immediateValueFunction = (state, action, demand) -> {
+            double cost = (action > 0 ? fixedProductionCost + perUnitProductionCost*action : 0);
+            cost += holdingCost*(state.initialInventory+action-demand);
+            cost -= (state.period == planningHorizon ? salvageValue : 0)*(state.initialInventory+action-demand);
+            return cost;
+        };
+        ...      
+      }
+      ...
+    }
+
+Finally, we set up the problem parameters and we call relevant methods to obtain an optimal solution
+
+    public class InventoryControl {
+      ...
+      public static void main(String [] args){
+         ...
+        /**
+         * Initial problem conditions
+         */
+         int initialPeriod = 1;
+         int initialInventory = 1;
+         State initialState = inventory.new State(initialPeriod, initialInventory);
+      
+        /**
+         * Run forward recursion and determine the expected total cost of an optimal policy
+         */
+         System.out.println("f_1("+initialInventory+")="+inventory.f(initialState));
+
+        /**
+         * Recover optimal action for period 1 when initial inventory at the beginning of period 1 is 1.
+         */
+         System.out.println("b_1("+initialInventory+")="+inventory.cacheActions.get(inventory.new State(initialPeriod, initialInventory)));
+      }  
+      ...
+    }
+
+The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/standalone/InventoryControl.java). After compiling and running the code the output obtained is
+
+    f_1(1)=16.25
+    b_1(1)=3.0
+
+
 

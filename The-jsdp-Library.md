@@ -30,7 +30,7 @@ After meeting current period's demand holding cost of $_h_ per unit is incurred 
 
 The initial inventory is known.
 
-## Stochastic Inventory Control as a Stochastic Dynamic Program
+### Stochastic Inventory Control as a Stochastic Dynamic Program
 
 We formulate the stochastic inventory control problem as a Stochastic Dynamic Program.
 

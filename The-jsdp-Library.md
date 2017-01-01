@@ -51,7 +51,7 @@ Given the functional equation, an optimal betting policy can be obtained via **f
 
 #### Stochastic Inventory Control via jsdp
 
-   public static void main(String args[]){
+    public static void main(String args[]){
       /*******************************************************************
        * Problem parameters
        */
@@ -81,7 +81,7 @@ Given the functional equation, an optimal betting policy can be obtained via **f
                                     .toArray();
       
       double initialInventory = 0;
-   ...
-   }
+    ...
+    }
 
 The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/inventory/univariate/StochasticLotSizing.java).

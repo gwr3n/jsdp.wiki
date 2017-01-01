@@ -12,6 +12,32 @@ To model problems such as the one just presented via Stochastic Dynamic Program 
 * The **functional equation** _f_[_t,s_] denoting the minimum expected total cost (resp. maximum expected total profit) incurred over periods _t,t+1,...,T_ when the system is in state _s_ belonging to _S_[_t_] at the beginning of period _t_.
 
 Let the initial state of the system at the beginning of period 1 be _i_, the goal in Stochastic Dynamic Programming is to determine _f_[1,_i_].
+ 
+##A motivating example: stochastic inventory control
+
+Consider a 3-period inventory control problem. At the beginning of each period the firm should decide how many units of a product should be produced. If production takes place for x units, where x \> 0, we incur a production cost c(x). This cost comprises both a fix and a variable component: c(x) = 0, if x = 0; c(x) = 3+2x, otherwise.
+  
+Production in each period cannot exceed 4 units. Demand in each period takes two possible values: 1 or 2 units with equal probability (0.5). Demand is observed in each period only after production has occurred. After meeting current period's demand holding cost _h_=$1 per unit is incurred for any item that is carried over from one period to the next. Because of limited capacity the inventory at the end of each period cannot exceed 3 units. All demand should be met on time (no backorders). If at the end of the planning horizon (i.e. period 3) the firm still has units in stock, these can be salvaged at b=$2 per unit. The initial inventory is 1 unit.
+
+Our modelling strategy neatly follows the steps presented for the previous example. Once more, we introduce a class to capture system states, as well as functional interfaces to capture actions, state transitions, and costs associated with a given state.
+
+### Stochastic Inventory Control as a Stochastic Dynamic Program
+
+We formulate the stochastic inventory control problem as a Stochastic Dynamic Program.
+
+* There are 4 periods in the **planning horizon**
+* The **state** _s_ in period _t_ represents the initial inventory level at the beginning of period _t_, which takes values in 1,...,3
+* The **action** given state _s_ in period _t_ is the order quantity _Q_, which takes values in 0,...,4-s
+* The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _i_ is derived from the probability distribution of the demand _d_ in period _t_
+* The **immediate cost** c(_t,s,Q_) incurred if action _Q_ is taken in state _s_ at the beginning of period _t_=1,..,3 is 3+2_Q_+E[_h_ max(_s+Q-d_,0)] if Q \> 0, E[_h_ max(_s+Q-d_,0)] otherwise; finally, in period 4 c(4,_s,Q_)=E[_b_ max(_s+Q-d_,0)].
+
+The **functional equation** is 
+
+v(t,s)=min c(t,s,Q) + E[v(t+1,s+Q-d)]
+
+with boundary condition v(T,s)=min c(4,s,Q); the aim is to determine v(1,1).
+
+Given the functional equation, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.
 
 ##A motivating example: Gambler's ruin
 
@@ -45,31 +71,5 @@ For _t_<4 the functional equation is
 _f_[_t,s_]=max 0.4_f_[_t_+1,_s+b_]+0.6_f_[_t_+1,_s-b_]
 
 where _b_ ranges in 0,...,_s_. 
-
-Given the functional equation, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.
- 
-##A motivating example: stochastic inventory control
-
-Consider a 3-period inventory control problem. At the beginning of each period the firm should decide how many units of a product should be produced. If production takes place for x units, where x \> 0, we incur a production cost c(x). This cost comprises both a fix and a variable component: c(x) = 0, if x = 0; c(x) = 3+2x, otherwise.
-  
-Production in each period cannot exceed 4 units. Demand in each period takes two possible values: 1 or 2 units with equal probability (0.5). Demand is observed in each period only after production has occurred. After meeting current period's demand holding cost _h_=$1 per unit is incurred for any item that is carried over from one period to the next. Because of limited capacity the inventory at the end of each period cannot exceed 3 units. All demand should be met on time (no backorders). If at the end of the planning horizon (i.e. period 3) the firm still has units in stock, these can be salvaged at b=$2 per unit. The initial inventory is 1 unit.
-
-Our modelling strategy neatly follows the steps presented for the previous example. Once more, we introduce a class to capture system states, as well as functional interfaces to capture actions, state transitions, and costs associated with a given state.
-
-### Stochastic Inventory Control as a Stochastic Dynamic Program
-
-We formulate the stochastic inventory control problem as a Stochastic Dynamic Program.
-
-* There are 4 periods in the **planning horizon**
-* The **state** _s_ in period _t_ represents the initial inventory level at the beginning of period _t_, which takes values in 1,...,3
-* The **action** given state _s_ in period _t_ is the order quantity _Q_, which takes values in 0,...,4-s
-* The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _i_ is derived from the probability distribution of the demand _d_ in period _t_
-* The **immediate cost** c(_t,s,Q_) incurred if action _Q_ is taken in state _s_ at the beginning of period _t_=1,..,3 is 3+2_Q_+E[_h_ max(_s+Q-d_,0)] if Q \> 0, E[_h_ max(_s+Q-d_,0)] otherwise; finally, in period 4 c(4,_s,Q_)=E[_b_ max(_s+Q-d_,0)].
-
-The **functional equation** is 
-
-v(t,s)=min c(t,s,Q) + E[v(t+1,s+Q-d)]
-
-with boundary condition v(T,s)=min c(4,s,Q); the aim is to determine v(1,1).
 
 Given the functional equation, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.

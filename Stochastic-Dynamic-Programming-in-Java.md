@@ -119,7 +119,7 @@ In addition to the above functional interface we also define
 
       public ImmediateValueFunction<State, Double, Double, Double> immediateValueFunction;
       ...
-   }
+    }
 
 capturing 
 * the state transition function, a function that, given a state, an action, and a random outcome, returns the associated future state; and 

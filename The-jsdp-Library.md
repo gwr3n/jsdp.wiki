@@ -152,7 +152,7 @@ The following functional interfaces define the **immediate value function**
        return orderingCost+holdingAndPenaltyCost;
     };
       
-and the **random outcome function**, which - given present state, future state, and action chosen - returns the associated random outcome. This is essentially equivalent to defining the dynamics - i.e. state transition function - of the system.
+and the **random outcome function**, which - given present state, future state, and action chosen - returns the associated random outcome. This is essentially equivalent to defining the dynamics - i.e. **state transition function** - of the system; however, adopting a random outcome function in place of a state transition function is desirable we aim to implement sampling.
 
     // Random Outcome Function
       

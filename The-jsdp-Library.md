@@ -84,4 +84,57 @@ Given the functional equation, an optimal betting policy can be obtained via **f
     ...
     }
 
+Model definition
+
+    public static void main(String args[]){
+      ...
+      /*******************************************************************
+       * Model definition
+       */
+      
+      // State space
+      
+      double stepSize = 1;       //Stepsize must be 1 for discrete distributions
+      double minState = -50;
+      double maxState = 150;
+      StateImpl.setStateBoundaries(stepSize, minState, maxState);
+
+      // Actions
+      
+      Function<State, ArrayList<Action>> buildActionList = s -> {
+         StateImpl state = (StateImpl) s;
+         ArrayList<Action> feasibleActions = new ArrayList<Action>();
+         for(double i = state.getInitialState(); 
+             i <= StateImpl.getMaxState(); 
+             i += StateImpl.getStepSize()){
+            feasibleActions.add(new ActionImpl(state, i - state.getInitialState()));
+         }
+         return feasibleActions;
+      };
+      
+      Function<State, Action> idempotentAction = s -> new ActionImpl(s, 0.0);
+      
+      // Immediate Value Function
+      
+      ImmediateValueFunction<State, Action, Double> immediateValueFunction = (initialState, action, finalState) -> {
+         ActionImpl a = (ActionImpl)action;
+         StateImpl fs = (StateImpl)finalState;
+         double orderingCost = 
+               a.getAction() > 0 ? (fixedOrderingCost + a.getAction()*proportionalOrderingCost) : 0;
+         double holdingAndPenaltyCost =   
+               holdingCost*Math.max(fs.getInitialState(),0) + penaltyCost*Math.max(-fs.getInitialState(),0);
+         return orderingCost+holdingAndPenaltyCost;
+      };
+      
+      // Random Outcome Function
+      
+      RandomOutcomeFunction<State, Action, Double> randomOutcomeFunction = (initialState, action, finalState) -> {
+         double realizedDemand = ((StateImpl)initialState).getInitialState() +
+                                 ((ActionImpl)action).getAction() -
+                                 ((StateImpl)finalState).getInitialState();
+         return realizedDemand;
+      };
+    ...
+    }
+
 The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/inventory/univariate/StochasticLotSizing.java).

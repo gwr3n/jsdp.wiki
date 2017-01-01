@@ -8,8 +8,8 @@
 
 [[Stochastic Dynamic Programming in Java]]
 
-# Stochastic Dynamic Programming with jsdp
+# jsdp
 
-[[The jsdp Library]]
+[[The Library]]
 
 [[Sample Applications]]

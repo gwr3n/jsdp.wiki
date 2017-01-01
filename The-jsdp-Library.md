@@ -238,3 +238,7 @@ After running the code the output obtained is
     Optimal initial action: 91.0
     Time elapsed: 10
     Cpu usage: 168% (4 cores)
+
+Note that the complete code includes additional elements related to charting and simulation of the optimal policy. 
+
+A modified version of the code that deals with the problem in which a capacity constraint is enforced on the order quantity in each period is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/inventory/univariate/CapacitatedStochasticLotSizing.java).

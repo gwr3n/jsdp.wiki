@@ -20,6 +20,8 @@ The key abstractions required to model a stochastic dynamic program are provided
 
 The abstraction for the functional equation is provided by class `Recursion`, which generalizes `BackwardRecursion` and `ForwardRecursion`.
 
+In order to model a problem with jsdp one may define concrete implementations of abstract classes in package [jsdp.sdp](https://github.com/gwr3n/jsdp/tree/master/jsdp/src/main/java/jsdp/sdp). An example of this approach is given in package [jsdp.app.lotsizing](https://github.com/gwr3n/jsdp/tree/master/jsdp/src/main/java/jsdp/app/lotsizing). This is a cumbersome solution that should be adopted for complex problems. In most cases, it is sufficient to rely upon general purpose concrete implementations in package [jsdp.sdp.impl](https://github.com/gwr3n/jsdp/tree/master/jsdp/src/main/java/jsdp/sdp/impl). In what follows, we shall illustrate this latter solution.
+
 ## A Motivating Example: Stochastic Inventory Control
 
 Consider a _T_-period inventory control problem. At the beginning of each period the firm should decide how many units of a product should be produced. If production takes place for _x_ units, where _x_ \> 0, we incur a production cost _c_(_x_). This cost comprises both a fix and a variable component: _c_(_x_) = 0, if _x_ = 0; _c_(_x_) = _a+v*x_, otherwise. The order is delivered immediately at the beginning of the period.

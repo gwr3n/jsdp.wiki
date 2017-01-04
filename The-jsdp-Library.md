@@ -245,4 +245,4 @@ After running the code the output obtained is
 
 Note that the complete code includes additional elements related to charting and simulation of the optimal policy. 
 
-A modified version of the code that deals with the problem in which a capacity constraint is enforced on the order quantity in each period is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/inventory/univariate/CapacitatedStochasticLotSizing.java).
+A modified version of the code that deals with the problem in which a **capacity constraint** on the order quantity is enforced on the order quantity in each period is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/inventory/univariate/CapacitatedStochasticLotSizing.java).

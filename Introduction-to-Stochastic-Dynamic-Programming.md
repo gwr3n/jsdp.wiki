@@ -3,7 +3,7 @@
 For a comprehensive discussion on Stochastic Dynamic Programming please refer to Bellman's [Dynamic Programming](https://www.amazon.co.uk/Dynamic-Programming-Dover-Computer-Science/dp/0486428095) book.
 
 ##General structure of a Stochastic Dynamic Program
-To model problems such as the one just presented via Stochastic Dynamic Program one has to specify 
+To model problems via Stochastic Dynamic Program one has to specify 
 * A **planning horizon** comprising _T_ periods
 * The finite set _S_[_t_] of possible **states** in which the system may be found in period _t=1,...,T_
 * The finite set _A_[_s_] of possible **actions** that may be taken in state _s_ belonging to _S_[_t_]

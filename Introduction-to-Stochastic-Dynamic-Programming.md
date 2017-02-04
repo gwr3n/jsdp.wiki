@@ -29,7 +29,7 @@ We formulate the stochastic inventory control problem as a Stochastic Dynamic Pr
 * The **state** _s_ in period _t_ represents the initial inventory level at the beginning of period _t_, which takes values in 1,...,3
 * The **action** given state _s_ in period _t_ is the order quantity _Q_, which takes values in 0,...,4-s
 * The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _i_ is derived from the probability distribution of the demand _d_ in period _t_
-* The **immediate cost** c(_t,s,Q_) incurred if action _Q_ is taken in state _s_ at the beginning of period _t_=1,..,3 is 3+2_Q_+E[_h_ max(_s+Q-d_,0)] if Q \> 0, E[_h_ max(_s+Q-d_,0)] otherwise; finally, in period 4 c(4,_s,Q_)=E[_b_ max(_s+Q-d_,0)].
+* The **immediate cost** c(_t,s,Q_) incurred if action _Q_ is taken in state _s_ at the beginning of period _t_=1,..,3 is 3+2 _Q_ +E[_h_ max(_s+Q-d_,0)] if Q \> 0, E[_h_ max(_s+Q-d_,0)] otherwise; finally, in period 4 c(4,_s,Q_)=E[_b_ max(_s+Q-d_,0)].
 
 The **functional equation** is 
 
@@ -59,7 +59,7 @@ We formulate Gambler's ruin as a Stochastic Dynamic Program.
 * The **state** _s_ in period _t_ represents the initial wealth at the beginning of period _t_
 * The **action** given state _s_ in period _t_ is the bet amount _b_
 * The **transition probability** _p_[_i,j,a_] from state _i_ to state _j_ when action _a_ is taken in state _i_ is easily derived from the probability of winning a game (0.4)
-* Let _f_[_t,s_] be the probability that, by the end of game 4, the gambler has at least $6, given that she has $_s_ at the beginning of game _t_. The **immediate profit** incurred if action _a_ is taken in state _s_ is given by the expected value 0.4_f_[_t_+1,_s+b_]+0.6_f_[_t_+1,_s-b_]
+* Let _f_[_t,s_] be the probability that, by the end of game 4, the gambler has at least $6, given that she has $_s_ at the beginning of game _t_. The **immediate profit** incurred if action _a_ is taken in state _s_ is given by the expected value 0.4 _f_[_t_+1,_s+b_]+0.6 _f_[_t_+1,_s-b_]
 
 To derive the **functional equation** define _b_[_t,s_] a bet that attains _f_[_t,s_]. At the beginning of game 4 
 * if _s_<3 it is impossible to attain the goal, i.e. _f_[4,_s_]=0 for _s_<3
@@ -68,7 +68,7 @@ To derive the **functional equation** define _b_[_t,s_] a bet that attains _f_[_
 
 For _t_<4 the functional equation is
 
-_f_[_t,s_]=max 0.4_f_[_t_+1,_s+b_]+0.6_f_[_t_+1,_s-b_]
+_f_[_t,s_]=max 0.4 _f_[_t_+1,_s+b_]+0.6 _f_[_t_+1,_s-b_]
 
 where _b_ ranges in 0,...,_s_; the aim is to find f[1,2].
 

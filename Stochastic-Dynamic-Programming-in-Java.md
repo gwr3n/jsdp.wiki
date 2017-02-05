@@ -248,7 +248,7 @@ Finally, we set up the problem parameters and we call relevant methods to obtain
       ...
     }
 
-The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/standalone/InventoryControl.java). After compiling and running the code the output obtained is
+The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/standalone/stochastic/InventoryControl.java). After compiling and running the code the output obtained is
 
     f_1(1)=16.25
     b_1(1)=3.0
@@ -488,7 +488,7 @@ Finally, we set up the problem parameters and we call relevant methods to obtain
       ...
     }
 
-The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/standalone/GamblersRuin.java). After compiling and running the code the output obtained is
+The complete code is available [here](https://github.com/gwr3n/jsdp/blob/master/jsdp/src/main/java/jsdp/app/standalone/stochastic/GamblersRuin.java). After compiling and running the code the output obtained is
 
     f_1(2)=0.19840000000000002
     b_2(1)=1.0

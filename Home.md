@@ -1,3 +1,7 @@
+Suppose you have $5 and you are playing a gambling game, which simply consists in tossing a coin. You can bet any amount up to your current balance; if the coin toll is _HEAD_ you double your bet, the toll is _TAIL_ you lose your bet. What is the optimal betting strategy that maximises the probability of achieving a certain target balance?
+
+Stochastic Dynamic Programming is a techniques that is used for determining optimal policies for problems akin to the one above. Stochastic Dynamic Programming is typically applied in finance (option pricing), production planning (stochastic inventory control), and in several other application domains.
+
 jsdp is a Java library for modelling and solving Stochastic Dynamic Programs. 
 
 ##Project objectives

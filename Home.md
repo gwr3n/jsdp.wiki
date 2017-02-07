@@ -1,4 +1,4 @@
-Suppose you have $5 and you are playing a gambling game, which simply consists in tossing a coin. You can bet any amount up to your current balance; if the coin toss is _HEAD_ you double your bet, if the toss is _TAIL_ you lose your bet. What is the optimal betting strategy that maximises the probability of achieving a certain target balance?
+Suppose you have $5 and you are playing a gambling game, which simply consists in tossing a coin. You can bet any amount up to your current balance; if the coin toss is _HEAD_ you double your bet, if the toss is _TAIL_ you lose your bet. What is the optimal betting strategy that maximises the probability of achieving a certain target balance after _N_ tosses?
 
 Stochastic Dynamic Programming is a techniques that is used for determining optimal policies for problems akin to the one above. It is typically applied in finance (option pricing), production planning (stochastic inventory control), and in several other application domains.
 

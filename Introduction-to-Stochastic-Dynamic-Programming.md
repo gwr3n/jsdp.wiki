@@ -33,9 +33,9 @@ We formulate the stochastic inventory control problem as a Stochastic Dynamic Pr
 
 The **functional equation** is 
 
-v(t,s)=min c(t,s,Q) + E[v(t+1,s+Q-d)]
+f(t,s)=min c(t,s,Q) + E[f(t+1,s+Q-d)]
 
-with boundary condition v(T,s)=min c(4,s,Q); the aim is to determine v(1,1).
+with boundary condition f(T,s)=min c(4,s,Q); the aim is to determine f(1,1).
 
 Given the functional equation, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.
 

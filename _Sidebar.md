@@ -12,4 +12,6 @@
 
 [[The jsdp Library]]
 
+[[The Capital Flow Stochastic Lot Sizing in jsdp]]
+
 [[Sample Applications]]

@@ -197,3 +197,50 @@ Next, we implement state space `CF_StateSpace`
           throw new NullPointerException("Method not implemented");
        }
     }
+
+Next, we generate the action `CF_Action`
+
+    package jsdp.app.inventory.capital;
+
+    import java.util.stream.IntStream;
+
+    import jsdp.sdp.Action;
+    import jsdp.sdp.State;
+
+    public class CF_Action extends Action{
+   
+       private static final long serialVersionUID = 1L;
+   
+       int orderQuantity;
+   
+       public CF_Action(State state,
+                        int orderQuantity){
+          super(state);
+          this.orderQuantity = orderQuantity;
+       }
+   
+       public int getOrderQuantity(){
+          return this.orderQuantity;
+       }
+
+       @Override
+       public boolean equals(Object action) {
+          // TODO Auto-generated method stub
+          return false;
+       }
+
+       @Override
+       public int hashCode() {
+          // TODO Auto-generated method stub
+          return 0;
+       }
+   
+       @Override
+       public String toString(){
+          return null;
+       }
+   
+       public static IntStream generateOrderQuantities(CF_State state){
+          return IntStream.range(0, CF_State.getMaxInventory() - state.getInventory()); 
+       }
+    }

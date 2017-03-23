@@ -2,7 +2,7 @@
 
 For a comprehensive discussion on Stochastic Dynamic Programming please refer to Bellman's [Dynamic Programming](https://www.amazon.co.uk/Dynamic-Programming-Dover-Computer-Science/dp/0486428095) book.
 
-##General structure of a Stochastic Dynamic Program
+## General structure of a Stochastic Dynamic Program
 To model problems via Stochastic Dynamic Program one has to specify 
 * A **planning horizon** comprising _T_ periods
 * The finite set _S_[_t_] of possible **states** in which the system may be found in period _t=1,...,T_
@@ -13,7 +13,7 @@ To model problems via Stochastic Dynamic Program one has to specify
 
 Let the initial state of the system at the beginning of period 1 be _i_, the goal in Stochastic Dynamic Programming is to determine _f_[1,_i_].
  
-##A motivating example: stochastic inventory control
+## A motivating example: stochastic inventory control
 
 Consider a 3-period inventory control problem. At the beginning of each period the firm should decide how many units of a product should be produced. If production takes place for x units, where x \> 0, we incur a production cost c(x). This cost comprises both a fix and a variable component: c(x) = 0, if x = 0; c(x) = 3+2x, otherwise.
   
@@ -39,7 +39,7 @@ with boundary condition f(T,s)=min c(4,s,Q); the aim is to determine f(1,1).
 
 Given the functional equation, an optimal betting policy can be obtained via **forward recursion** or **backward recursion**.
 
-##A motivating example: Gambler's ruin
+## A motivating example: Gambler's ruin
 
 This problem is adapted from W. L. Winston, Operations Research: Applications and Algorithms (7th Edition), Duxbury Press, 2003, chap. 19, example 3.
   

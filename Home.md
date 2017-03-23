@@ -4,7 +4,7 @@ Stochastic Dynamic Programming is a techniques that is used for determining opti
 
 jsdp is a Java library for modelling and solving Stochastic Dynamic Programs. 
 
-##Project objectives
+## Project objectives
 
 * streamline stochastic modelling based on stochastic dynamic programming
 * exploit built-in Java 8 parallelisation

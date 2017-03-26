@@ -64,7 +64,7 @@ We formulate Gambler's ruin as a Stochastic Dynamic Program.
 To derive the **functional equation** define _b_[_t,s_] a bet that attains _f_[_t,s_]. At the beginning of game 4 
 * if _s_<3 it is impossible to attain the goal, i.e. _f_[4,_s_]=0 for _s_<3
 * if _s_>5 the goal is attained, i.e _f_[4,_s_]=1 for _s_>5
-* if 2<_s_<6 the gambler should bet enough to attain the goal, i.e. _f_[4,_s_]=0.4 for 3<_s_<6.
+* if 2<_s_<6 the gambler should bet enough to attain the goal, i.e. _f_[4,_s_]=0.4 for 2<_s_<6.
 
 For _t_<4 the functional equation is
 

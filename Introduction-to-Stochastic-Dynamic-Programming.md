@@ -1,9 +1,9 @@
-[Stochastic Programming](https://en.wikipedia.org/wiki/Stochastic_programming) is a framework for modeling and solving problems of decision making under uncertainty. [Stochastic Dynamic Programming](https://en.wikipedia.org/wiki/Stochastic_dynamic_programming), originally introduced by [Richard Bellman](https://en.wikipedia.org/wiki/Richard_E._Bellman) in his seminal book [Dynamic Programming](https://www.amazon.co.uk/Dynamic-Programming-Dover-Computer-Science/dp/0486428095), is a branch of Stochastic Programming that deals with multistage decision processes and takes a "functional equation" approach to the discovery of optimum policies. 
+[Stochastic programming](https://en.wikipedia.org/wiki/Stochastic_programming) is a framework for modeling and solving problems of decision making under uncertainty. [Stochastic dynamic programming](https://en.wikipedia.org/wiki/Stochastic_dynamic_programming), originally introduced by [Richard Bellman](https://en.wikipedia.org/wiki/Richard_E._Bellman) in his seminal book [Dynamic programming](https://www.amazon.co.uk/Dynamic-Programming-Dover-Computer-Science/dp/0486428095), is a branch of Stochastic programming that deals with multistage decision processes and takes a "functional equation" approach to the discovery of optimum policies. 
 
-For a comprehensive discussion on Stochastic Dynamic Programming please refer to Bellman's [Dynamic Programming](https://www.amazon.co.uk/Dynamic-Programming-Dover-Computer-Science/dp/0486428095) book.
+For a comprehensive discussion on Stochastic dynamic programming please refer to Bellman's [Dynamic Programming](https://www.amazon.co.uk/Dynamic-Programming-Dover-Computer-Science/dp/0486428095) book.
 
-## General structure of a Stochastic Dynamic Program
-To model problems via Stochastic Dynamic Program one has to specify 
+## General structure of a stochastic dynamic program
+To model problems via stochastic dynamic programming one has to specify 
 * A **planning horizon** comprising _T_ periods
 * The finite set _S_[_t_] of possible **states** in which the system may be found in period _t=1,...,T_
 * The finite set _A_[_s_] of possible **actions** that may be taken in state _s_ belonging to _S_[_t_]
@@ -11,7 +11,7 @@ To model problems via Stochastic Dynamic Program one has to specify
 * The **immediate cost** (resp. profit) incurred if action _a_ belonging to _A_[_s_] is taken in state _s_
 * The **functional equation** _f_[_t,s_] denoting the minimum expected total cost (resp. maximum expected total profit) incurred over periods _t,t+1,...,T_ when the system is in state _s_ belonging to _S_[_t_] at the beginning of period _t_.
 
-Let the initial state of the system at the beginning of period 1 be _i_, the goal in Stochastic Dynamic Programming is to determine _f_[1,_i_].
+Let the initial state of the system at the beginning of period 1 be _i_, the goal in stochastic dynamic programming is to determine _f_[1,_i_].
  
 ## A motivating example: stochastic inventory control
 
@@ -21,9 +21,9 @@ Production in each period cannot exceed 4 units. Demand in each period takes two
 
 Our modelling strategy neatly follows the steps presented for the previous example. Once more, we introduce a class to capture system states, as well as functional interfaces to capture actions, state transitions, and costs associated with a given state.
 
-### Stochastic Inventory Control as a Stochastic Dynamic Program
+### Stochastic inventory control as a stochastic dynamic program
 
-We formulate the stochastic inventory control problem as a Stochastic Dynamic Program.
+We formulate the stochastic inventory control problem as a stochastic dynamic program.
 
 * There are 4 periods in the **planning horizon**
 * The **state** _s_ in period _t_ represents the initial inventory level at the beginning of period _t_, which takes values in 1,...,3
@@ -51,9 +51,9 @@ On any play of the game, the gambler may not bet more money than she has availab
   
 Determine a betting strategy that will maximize the gambler's probability of attaining a wealth of at least $6 by the end of the betting horizon. 
 
-### Gambler's ruin as a Stochastic Dynamic Program
+### Gambler's ruin as a stochastic dynamic program
 
-We formulate Gambler's ruin as a Stochastic Dynamic Program.
+We formulate Gambler's ruin as a stochastic dynamic program.
 
 * There are T=4 games in the **planning horizon**
 * The **state** _s_ in period _t_ represents the initial wealth at the beginning of period _t_

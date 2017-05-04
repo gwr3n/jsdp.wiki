@@ -2,7 +2,7 @@ Suppose you have $5 and you are playing a gambling game, which simply consists i
 
 [Stochastic dynamic programming](https://en.wikipedia.org/wiki/Stochastic_dynamic_programming) is a techniques that is used for determining optimal policies for problems akin to the one above. It is typically applied in finance (option pricing), production planning (stochastic inventory control), and in several other application domains.
 
-jsdp is a Java library for modelling and solving Stochastic dynamic programs. 
+jsdp is a Java library for modelling and solving stochastic dynamic programs. 
 
 ## Project objectives
 

@@ -494,3 +494,5 @@ Sample output
     14:53:01.016 [main] INFO  jsdp.app.inventory.capital.CapitalFlow - Time elapsed: 25
     14:53:01.016 [main] INFO  jsdp.app.inventory.capital.CapitalFlow - Cpu usage: 192% (4 cores)
     14:53:01.016 [main] INFO  jsdp.app.inventory.capital.CapitalFlow - ---
+
+The complete code for this example can be found [here](https://github.com/gwr3n/jsdp/tree/master/jsdp/src/main/java/jsdp/app/inventory/capital).

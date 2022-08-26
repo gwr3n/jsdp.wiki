@@ -10,3 +10,16 @@ jsdp is a Java library for modelling and solving stochastic dynamic programs.
 * exploit built-in Java 8 parallelisation
 * showcase a range of applications in multiple areas
 
+## Citing jsdp
+
+To cite jsdp:
+
+```
+@software{jsdp_github,
+  author = {Roberto Rossi},
+  title = {jsdp: a Java Stochastic Dynamic Programming library},
+  url = {http://gwr3n.github.io/jsdp/},
+  version = {1.0.1},
+  year = {2018},
+}
+```

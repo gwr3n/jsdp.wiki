@@ -4,6 +4,8 @@ Suppose you have $5 and you are playing a gambling game, which simply consists i
 
 jsdp is a Java library for modelling and solving stochastic dynamic programs. 
 
+R. Rossi, "[jsdp: a Java Stochastic Dynamic programming Library](http://arxiv.org/abs/2209.09979)," arXiv:2209.09979 [cs.AI][math.OC]
+
 ## Project objectives
 
 * streamline stochastic modelling based on stochastic dynamic programming
